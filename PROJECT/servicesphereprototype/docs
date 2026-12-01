@@ -1,0 +1,183 @@
+0
+1. customer
+Stores registered customers.
+Column	Data type	Constraints
+cust_id	INT	PRIMARY KEY, AUTO_INCREMENT
+name	VARCHAR(50)	NOT NULL
+phone	VARCHAR(15)	UNIQUE, NOT NULL
+dob	DATE	NULL allowed
+
+Purpose: Identify customers and prevent duplicate registration using their phone number.
+
+2. provider
+Stores service providers.
+Column	Data type	Constraints
+provider_id	INT	PRIMARY KEY, AUTO_INCREMENT
+name	VARCHAR(50)	NOT NULL
+phone	VARCHAR(15)	UNIQUE, NOT NULL
+active	BOOLEAN	NOT NULL, DEFAULT TRUE
+
+Purpose: Maintain provider information and control whether they are eligible to receive new bookings.
+
+We are not storing provider DOB or company affiliations because they aren't required for our five-day prototype.
+
+3. service
+
+Stores the services offered by the platform.
+Column	Data type	Constraints
+service_id	INT	PRIMARY KEY, AUTO_INCREMENT
+service_name	VARCHAR(100)	NOT NULL, UNIQUE
+price	DECIMAL(10,2)	NOT NULL
+duration_minutes	INT	NOT NULL
+active	BOOLEAN	NOT NULL, DEFAULT TRUE
+
+Purpose: Maintain the service catalogue, pricing, estimated duration and availability of a service on the platform.
+
+Example:
+service_id	service_name	price	duration_minutes	active
+1	AC Repair	500.00	60	TRUE
+2	Washing Machine Repair	400.00	90	TRUE
+3	Plumbing	300.00	45	TRUE
+
+
+4. provider_service
+Connects providers with the services they offer.
+Column	Data type	Constraints
+provider_id	INT	FOREIGN KEY → provider
+service_id	INT	FOREIGN KEY → service
+
+Primary key: provider_id + service_id (composite primary key).
+
+This is a many-to-many relationship.
+- One provider can offer multiple services.
+- One service can be offered by multiple providers.
+- The same provider-service combination cannot be duplicated.
+Example:
+provider_id	service_id
+1	1
+1	2
+2	1
+3	3
+
+The IDs in this example are illustrative.
+
+5. booking
+This is our most important table.
+
+It stores each individual booking, including the details of what was booked and when.
+Column	Data type	Constraints
+booking_id	INT	PRIMARY KEY, AUTO_INCREMENT
+cust_id	INT	FOREIGN KEY → customer, NOT NULL
+provider_id	INT	FOREIGN KEY → provider, NOT NULL
+service_id	INT	FOREIGN KEY → service, NOT NULL
+booking_date	DATE	NOT NULL
+start_time	TIME	NOT NULL
+end_time	TIME	NOT NULL
+amount	DECIMAL(10,2)	NOT NULL
+status	ENUM	NOT NULL, DEFAULT 'Pending'
+created_at	DATETIME	NOT NULL, DEFAULT CURRENT_TIMESTAMP
+
+Status values
+Pending, Confirmed, Rejected, Completed, Cancelled
+
+We'll enforce the valid transitions between these statuses in the Service layer, rather than allowing arbitrary status changes.
+Why these columns?
+- booking_id: A customer can book the same service repeatedly. Every booking needs its own identity.
+- cust_id: Identifies the customer who booked.
+- provider_id: Identifies the selected provider.
+- service_id: Identifies what service was booked.
+- booking_date: The date the service is scheduled for.
+- start_time and end_time: Needed to detect overlapping bookings.
+- amount: Stores the price at the time of booking, so future service price changes won't alter old bookings.
+- status: Tracks the booking lifecycle.
+- created_at: Records when the booking request was created, independently of when the service is scheduled.
+
+
+-----------------------day 1-----------------------------------
+
+
+2. What each operation will do
+1. Register Customer
+The application will collect:
+- Name
+- Phone number
+- DOB (optional)
+Business rules:
+- Name cannot be empty.
+- Phone number cannot be empty.
+- Phone number must be unique.
+- DOB is optional.
+- The database generates cust_id automatically.
+The flow:
+#chatgpt-mermaid-_r_25n_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_25n_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_25n_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_25n_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-_r_25n_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-_r_25n_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_25n_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_25n_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_25n_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_25n_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_25n_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_25n_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_25n_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_25n_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_25n_ p{margin:0;}#chatgpt-mermaid-_r_25n_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_25n_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_25n_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_25n_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_25n_ .label text,#chatgpt-mermaid-_r_25n_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_25n_ .node rect,#chatgpt-mermaid-_r_25n_ .node circle,#chatgpt-mermaid-_r_25n_ .node ellipse,#chatgpt-mermaid-_r_25n_ .node polygon,#chatgpt-mermaid-_r_25n_ .node path{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-_r_25n_ .rough-node .label text,#chatgpt-mermaid-_r_25n_ .node .label text,#chatgpt-mermaid-_r_25n_ .image-shape .label,#chatgpt-mermaid-_r_25n_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_25n_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_25n_ .rough-node .label,#chatgpt-mermaid-_r_25n_ .node .label,#chatgpt-mermaid-_r_25n_ .image-shape .label,#chatgpt-mermaid-_r_25n_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_25n_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_25n_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_25n_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-_r_25n_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-_r_25n_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-_r_25n_ .edgeLabel{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-_r_25n_ .edgeLabel p{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-_r_25n_ .edgeLabel rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_25n_ .labelBkg{background-color:rgba(0, 0, 0, 0.5);}#chatgpt-mermaid-_r_25n_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-_r_25n_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_25n_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_25n_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_25n_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_25n_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_25n_ .icon-shape,#chatgpt-mermaid-_r_25n_ .image-shape{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-_r_25n_ .icon-shape p,#chatgpt-mermaid-_r_25n_ .image-shape p{background-color:rgb(0, 0, 0);padding:2px;}#chatgpt-mermaid-_r_25n_ .icon-shape .label rect,#chatgpt-mermaid-_r_25n_ .image-shape .label rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_25n_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_25n_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_25n_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-_r_25n_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_25n_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_25n_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_25n_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_25n_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_25n_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_25n_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_25n_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_25n_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-_r_25n_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_25n_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_25n_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_25n_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_25n_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_25n_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_25n_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_25n_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(153, 206, 255);}#chatgpt-mermaid-_r_25n_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(153, 206, 255);}#chatgpt-mermaid-_r_25n_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_25n_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_25n_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-width:1px;}#chatgpt-mermaid-_r_25n_ .node rect,#chatgpt-mermaid-_r_25n_ .node circle,#chatgpt-mermaid-_r_25n_ .node ellipse,#chatgpt-mermaid-_r_25n_ .node polygon,#chatgpt-mermaid-_r_25n_ .node path{fill:rgb(0, 40, 77);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_25n_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_25n_ .mermaid-decision .label-container{fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_25n_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_25n_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_25n_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Customer enters detailsCustomer ServiceValidate detailsCustomer DAOInsert into MySQLDisplay result
+
+
+
+
+
+2. Find Customer by Phone
+The customer or console operator enters a phone number.
+
+The application retrieves the matching customer and displays:
+Customer ID: 1
+Name: Aarav Sharma
+Phone: 9876543210
+DOB: 2002-05-14
+
+
+If no record exists:
+Customer not found.
+
+
+We use phone number because it's a unique identifier in our current customer schema, and it allows us to identify existing customers without creating duplicates.
+3. Back to Main Menu
+This returns the user to the main menu without terminating the application.
+
+3. What each layer will contain
+This is the important part before you start coding.
+Layer	Class	Responsibility
+Model	Customer	Represents a customer object.
+DAO	CustomerDAO	Performs SQL operations on customer data.
+Service	CustomerService	Validates input and coordinates customer operations.
+Database	connection.py	Creates and manages the database connection.
+Main	main.py	Displays menus, accepts input and calls the appropriate service.
+
+4. Methods we plan to implement
+Customer Model — customer.py
+Method	Purpose
+__init__()	Initialize customer attributes.
+
+Attributes:
+- cust_id
+- name
+- phone
+- dob
+Customer DAO — customerdao.py
+Method	Purpose
+register_customer()	Insert a customer into the database.
+get_customer_by_phone()	Retrieve a customer using their phone number.
+
+Customer Service — customerservice.py
+Method	Purpose
+register_customer()	Validate details and invoke DAO registration.
+find_customer_by_phone()	Validate phone input and invoke DAO retrieval.
+
+Database — connection.py
+Function	Purpose
+get_connection()	Establish and return the MySQL connection.
+
+We won't unnecessarily create ten methods for two operations.
+
+5. The data flow we will implement
+When someone registers a customer:
+#chatgpt-mermaid-_r_26e_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_26e_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_26e_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_26e_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-_r_26e_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-_r_26e_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_26e_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_26e_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_26e_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_26e_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_26e_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_26e_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_26e_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_26e_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_26e_ p{margin:0;}#chatgpt-mermaid-_r_26e_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_26e_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_26e_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_26e_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_26e_ .label text,#chatgpt-mermaid-_r_26e_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_26e_ .node rect,#chatgpt-mermaid-_r_26e_ .node circle,#chatgpt-mermaid-_r_26e_ .node ellipse,#chatgpt-mermaid-_r_26e_ .node polygon,#chatgpt-mermaid-_r_26e_ .node path{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-_r_26e_ .rough-node .label text,#chatgpt-mermaid-_r_26e_ .node .label text,#chatgpt-mermaid-_r_26e_ .image-shape .label,#chatgpt-mermaid-_r_26e_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_26e_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_26e_ .rough-node .label,#chatgpt-mermaid-_r_26e_ .node .label,#chatgpt-mermaid-_r_26e_ .image-shape .label,#chatgpt-mermaid-_r_26e_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_26e_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_26e_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_26e_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-_r_26e_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-_r_26e_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-_r_26e_ .edgeLabel{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-_r_26e_ .edgeLabel p{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-_r_26e_ .edgeLabel rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_26e_ .labelBkg{background-color:rgba(0, 0, 0, 0.5);}#chatgpt-mermaid-_r_26e_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-_r_26e_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_26e_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_26e_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_26e_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_26e_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_26e_ .icon-shape,#chatgpt-mermaid-_r_26e_ .image-shape{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-_r_26e_ .icon-shape p,#chatgpt-mermaid-_r_26e_ .image-shape p{background-color:rgb(0, 0, 0);padding:2px;}#chatgpt-mermaid-_r_26e_ .icon-shape .label rect,#chatgpt-mermaid-_r_26e_ .image-shape .label rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_26e_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_26e_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_26e_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-_r_26e_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_26e_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_26e_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_26e_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_26e_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_26e_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_26e_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_26e_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_26e_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-_r_26e_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_26e_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_26e_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_26e_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_26e_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_26e_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_26e_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_26e_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(153, 206, 255);}#chatgpt-mermaid-_r_26e_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(153, 206, 255);}#chatgpt-mermaid-_r_26e_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_26e_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_26e_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-width:1px;}#chatgpt-mermaid-_r_26e_ .node rect,#chatgpt-mermaid-_r_26e_ .node circle,#chatgpt-mermaid-_r_26e_ .node ellipse,#chatgpt-mermaid-_r_26e_ .node polygon,#chatgpt-mermaid-_r_26e_ .node path{fill:rgb(0, 40, 77);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_26e_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_26e_ .mermaid-decision .label-container{fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_26e_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_26e_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_26e_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}main.pyCustomerServiceValidationCustomerDAOconnection.pyMySQL
+
+
+
+
+
+For example, main.py won't directly execute an INSERT query. It will call the Customer Service. The Service will handle the validation and use the DAO to interact with the database.
+
+Our first implementation task is database/connection.py.
+
+You now have a defined customer module, its menu, its operations, its business rules and its planned methods. So you can start building the connection without guessing what the rest of the architecture will need.

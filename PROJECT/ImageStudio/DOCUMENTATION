@@ -1,0 +1,164 @@
+Digital_Studio/
+│
+├── main.py
+│
+├── packages/
+│   ├── __init__.py
+│   │
+│   ├── image_processing/
+│   │   ├── __init__.py
+│   │   ├── operations.py
+│   │   ├── filters.py
+│   │   ├── detection.py
+│   │   └── analysis.py
+│   │
+│   ├── gui/
+│   │   ├── __init__.py
+│   │   └── interface.py
+│   │
+│   ├── database/
+│   │   ├── __init__.py
+│   │   └── history.py
+│   │
+│   ├── documents/
+│   │   ├── __init__.py
+│   │   └── pdf_generator.py
+│   │
+│   └── utilities/
+│       ├── __init__.py
+│       ├── ids.py
+│       └── image_utils.py
+│
+├── assets/
+│   ├── images/
+│   └── icons/
+│
+├── output/
+│
+├── database/
+│   └── history.db
+│
+└── README.md
+
+
+What each part means
+main.py
+The starting point of the entire application.
+Eventually:
+main.py
+   ↓
+starts GUI
+   ↓
+user interacts with application
+Keep this file small.
+packages/image_processing/
+This is the heart of our project.
+operations.py
+Basic transformations:
+resize
+crop
+rotate
+flip
+brightness
+contrast
+filters.py
+Image-processing filters:
+grayscale
+blur
+Gaussian blur
+median blur
+threshold
+edge detection
+detection.py
+Detection/geometry:
+contours
+shape detection
+We can add face detection later only if it fits the project requirements; it is not necessary for the core project.
+analysis.py
+Information about the image:
+width
+height
+channels
+format
+basic statistics
+packages/gui/
+interface.py
+This is where the actual application window will eventually live.
+It handles things like:
+[Open Image]
+[Resize]
+[Crop]
+[Grayscale]
+[Blur]
+[Edge Detection]
+[Save]
+[History]
+[Generate PDF]
+Important separation:
+GUI
+ ↓
+calls
+ ↓
+image_processing functions
+The GUI should not contain our OpenCV algorithms.
+packages/database/
+history.py
+Handles SQLite.
+For example:
+Image: cat.jpg
+Operation: Grayscale
+Date: 19-09-2026
+Output: cat_gray.jpg
+ID: 8a73...
+packages/documents/
+pdf_generator.py
+Uses ReportLab to create the processing report.
+packages/utilities/
+ids.py
+Handles UUID generation.
+image_utils.py
+Small reusable image-related helpers.
+We won't put random functions here. If a helper isn't actually needed, we won't create it.
+assets/
+Files that belong to the application but aren't Python code.
+assets/
+├── images/    ← sample/test images
+└── icons/     ← GUI icons
+output/
+Anything our application generates:
+output/
+├── resized_image.jpg
+├── grayscale_image.jpg
+├── edges.jpg
+└── report.pdf
+database/
+This is different from packages/database/.
+packages/database/
+    history.py        ← Python code
+
+database/
+    history.db        ← actual SQLite database
+That's an important distinction.
+README.md
+Project documentation:
+Project description
+Features
+Technologies used
+Installation
+How to run
+Project structure
+Screenshots
+We'll write this properly near the end, not now.
+One important thing
+Don't create all the code yet.
+Create the folders and empty files first.
+Our first actual development path will be:
+packages/
+└── image_processing/
+    └── operations.py
+          ↓
+       first function
+          ↓
+       test it
+          ↓
+       next function

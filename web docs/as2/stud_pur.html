@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+</head>
+
+<body>
+
+    <form style="background-color: #744bcc; color: white; border: 2px dashed black; padding: 15px;">
+    
+        <label for="firstname">First Name</label>
+        <input type="text" id="firstname" name="firstname">
+        <span>(max 30 characters a-z and A-Z)</span>
+        <br><br>
+        <label for="lastname">Last Name</label>
+        <input type="text" id = "name" name = "name">
+        <span>(max 30 characters a-z and A-Z)</span>
+        <br><br>
+
+        <label>Date Of Birth</label>
+
+        <select name="day" id="day">
+            <option value="">Day</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+        </select>
+        
+        <select name="month" id="month">
+            <option value="">Month:</option>
+        </select>
+
+        <select name="year" id="year">
+            <option value="">Year:</option>
+        </select>
+
+        <br><br>
+        <label for="email">Email </label>
+        <input type="email" id="email" name="email">
+        <br><br>
+
+        <label for="mob">Mobile Number</label>
+        <input type="tel" id="mob" name="mob" maxlength="10" pattern="[0-9]{10}">
+        <span>(10 digit NUMBER)</span>
+        <br><br>
+
+        <label for="gender">Gender  </label>
+        <input type="radio" id="male" name="gender" value="male">
+        <label for="male">Male</label>
+
+        <input type="radio" id="female" name="gender" value="female">
+        <label for="female">Female</label>
+        <br>
+
+
+
+        <label for="address">Address</label>
+        <textarea name="address" id="address" rows="5" cols="40"></textarea>
+        <br><br>
+
+        <label for="city">City  </label>
+        <input type="text" id = "city" name = "city">
+        <span>(max 30 characters a-z and A-Z)</span>
+        <br><br>
+        <label for="unicode">UNI CODE</label>
+        <input type="text" id = "name" name = "name">
+        <span>(6 DIGIT Number)</span>
+        <br><br>
+
+        <label for="state">State  </label>
+        <input type="text" id = "state" name = "state">
+        <span>(max 30 characters a-z and A-Z)</span>
+        <br><br>
+
+        <label for="country">Country  </label>
+        <input type="text" id = "country" name = "country" placeholder="India">
+        <br><br>
+
+        <label for="hobbies">Hobbies</label>
+        <input type="checkbox" id="drawing" name="hobbies" value="drawing">
+        <label for="drawing">Drawing</label>
+
+        <input type="checkbox" id="singing" name="hobbies" value="singing">
+        <label for="singing">Singing</label>
+
+        <input type="checkbox" id="dancing" name="hobbies" value="dancing">
+        <label for="dancing">Dancing</label><input type="radio" name="" id="">
+        <label for="others">Others</label>
+        <textarea name="" id="" rows="1" cols="6"></textarea>
+
+        <label for="educ">QUALIFICATION</label>
+        <TAble>
+            <thead>
+                <tr>
+                    <th>S NO.</th>
+                    <th> Examination</th>
+                    <th>    Board</th>
+                    <th>Percentage</th>
+                    <th>Year of  passing</th>
+                </tr>
+            </thead>
+            <tr>
+                <td>1 </td>
+                <td>Class X</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td>2 </td>
+                <td>Class XII</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td>3 </td>
+                <td>Graduation</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td>4 </td>
+                <td>Masters</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td> </td>
+                <td></td>
+                <td><span>(10 char max)</span></td>
+                <td><span>(upto 2 decimal)</span></td>
+            </tr>
+        </TAble>
+        <!-- Courses -->
+        <label>Courses Applied For</label>
+
+        <input type="radio" id="bca" name="course" value="bca">
+        <label for="bca">BCA</label>
+
+        <input type="radio" id="bcom" name="course" value="bcom">
+        <label for="bcom">B.Com</label>
+
+        <input type="radio" id="bsc" name="course" value="bsc">
+        <label for="bsc">B.Sc</label>
+
+        <input type="radio" id="ba" name="course" value="ba">
+        <label for="ba">B.A</label>
+
+        <br><br>
+
+        <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+
+    </form>
+</body>
+</html>
