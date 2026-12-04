@@ -1,0 +1,470 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Colors</title>
+
+    <style>
+        .demo-container {
+            border: 1px solid lightgray;
+            padding: 15px;
+            margin: 15px 0;
+            width: 80%;
+        }
+
+        .heading {
+            background-color: lavender;
+            padding: 8px;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 style="text-align: center;">CSS Colors</h1>
+
+
+    <!-- 1. Named colors -->
+    <div class="demo-container">
+        <h2 class="heading">1. Named Colors</h2>
+
+        <p style="color: red;">This text is red.</p>
+
+        <p style="color: blue;">This text is blue.</p>
+
+        <p style="color: green;">This text is green.</p>
+
+        <p style="color: tomato;">This text uses tomato.</p>
+
+        <p style="color: rebeccapurple;">This text uses Rebecca Purple.</p>
+    </div>
+
+
+    <!-- 2. HEX colors -->
+    <div class="demo-container">
+        <h2 class="heading">2. HEX Colors</h2>
+
+        <p style="color: #ff0000;">
+            This text uses HEX red (#ff0000).
+        </p>
+
+        <p style="color: #0000ff;">
+            This text uses HEX blue (#0000ff).
+        </p>
+
+        <p style="color: #008000;">
+            This text uses HEX green (#008000).
+        </p>
+    </div>
+
+
+    <!-- 3. Short HEX -->
+    <div class="demo-container">
+        <h2 class="heading">3. Short HEX Colors</h2>
+
+        <p style="color: #f00;">
+            Short HEX red (#f00).
+        </p>
+
+        <p style="color: #0f0;">
+            Short HEX green (#0f0).
+        </p>
+
+        <p style="color: #00f;">
+            Short HEX blue (#00f).
+        </p>
+    </div>
+
+
+    <!-- 4. HEX with alpha -->
+    <div class="demo-container">
+        <h2 class="heading">4. HEX with Alpha</h2>
+
+        <div style="background-color: #000; padding: 10px;">
+            <p style="color: #ff000080;">
+                Red with approximately 50% transparency.
+            </p>
+
+            <p style="color: #00ff00cc;">
+                Green with approximately 80% opacity.
+            </p>
+
+            <p style="color: #0000ff40;">
+                Blue with approximately 25% opacity.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- 5. RGB -->
+    <div class="demo-container">
+        <h2 class="heading">5. RGB Colors</h2>
+
+        <p style="color: rgb(255, 0, 0);">
+            RGB red.
+        </p>
+
+        <p style="color: rgb(0, 255, 0);">
+            RGB green.
+        </p>
+
+        <p style="color: rgb(0, 0, 255);">
+            RGB blue.
+        </p>
+
+        <p style="color: rgb(255, 165, 0);">
+            RGB orange.
+        </p>
+    </div>
+
+
+    <!-- 6. RGBA -->
+    <div class="demo-container">
+        <h2 class="heading">6. RGBA Colors</h2>
+
+        <div style="background-color: black; padding: 10px;">
+            <p style="color: rgba(255, 0, 0, 1);">
+                Fully opaque red.
+            </p>
+
+            <p style="color: rgba(255, 0, 0, 0.5);">
+                50% transparent red.
+            </p>
+
+            <p style="color: rgba(255, 0, 0, 0.2);">
+                20% opaque red.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- 7. HSL -->
+    <div class="demo-container">
+        <h2 class="heading">7. HSL Colors</h2>
+
+        <p style="color: hsl(0, 100%, 50%);">
+            HSL red.
+        </p>
+
+        <p style="color: hsl(120, 100%, 50%);">
+            HSL green.
+        </p>
+
+        <p style="color: hsl(240, 100%, 50%);">
+            HSL blue.
+        </p>
+
+        <p style="color: hsl(39, 100%, 50%);">
+            HSL orange.
+        </p>
+    </div>
+
+
+    <!-- 8. HSLA -->
+    <div class="demo-container">
+        <h2 class="heading">8. HSLA Colors</h2>
+
+        <div style="background-color: black; padding: 10px;">
+            <p style="color: hsla(0, 100%, 50%, 1);">
+                Fully opaque red.
+            </p>
+
+            <p style="color: hsla(0, 100%, 50%, 0.5);">
+                50% transparent red.
+            </p>
+
+            <p style="color: hsla(240, 100%, 50%, 0.3);">
+                30% opaque blue.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- 9. color -->
+    <div class="demo-container">
+        <h2 class="heading">9. color</h2>
+
+        <p style="color: crimson;">
+            The color property changes the color of text.
+        </p>
+
+        <h3 style="color: teal;">
+            This heading has a different text color.
+        </h3>
+    </div>
+
+
+    <!-- 10. background-color -->
+    <div class="demo-container">
+        <h2 class="heading">10. background-color</h2>
+
+        <p style="background-color: yellow; padding: 10px;">
+            This paragraph has a yellow background.
+        </p>
+
+        <p style="background-color: lightblue; padding: 10px;">
+            This paragraph has a light blue background.
+        </p>
+    </div>
+
+
+    <!-- 11. Border colors -->
+    <div class="demo-container">
+        <h2 class="heading">11. Border Colors</h2>
+
+        <p style="border: 3px solid red; padding: 10px;">
+            Solid red border.
+        </p>
+
+        <p style="border: 3px dashed blue; padding: 10px;">
+            Dashed blue border.
+        </p>
+
+        <p style="border: 3px dotted green; padding: 10px;">
+            Dotted green border.
+        </p>
+    </div>
+
+
+    <!-- 12. Different border colors -->
+    <div class="demo-container">
+        <h2 class="heading">12. Individual Border Colors</h2>
+
+        <div style="border-top: 4px solid red; border-bottom: 4px solid blue; border-left: 4px solid green; border-right: 4px solid orange; padding: 20px;">
+            Each side of this box has a different border color.
+        </div>
+    </div>
+
+
+    <!-- 13. opacity -->
+    <div class="demo-container">
+        <h2 class="heading">13. opacity</h2>
+
+        <div style="background-color: red; opacity: 1; padding: 15px;">
+            Opacity 1: fully visible.
+        </div>
+
+        <div style="background-color: red; opacity: 0.5; padding: 15px;">
+            Opacity 0.5: partially transparent.
+        </div>
+
+        <div style="background-color: red; opacity: 0.2; padding: 15px;">
+            Opacity 0.2: mostly transparent.
+        </div>
+    </div>
+
+
+    <!-- 14. opacity vs alpha -->
+    <div class="demo-container">
+        <h2 class="heading">14. opacity vs Alpha</h2>
+
+        <div style="background-color: red; opacity: 0.5; padding: 20px; margin-bottom: 10px;">
+            <p style="color: black;">
+                Entire element becomes transparent, including its content.
+            </p>
+        </div>
+
+        <div style="background-color: rgba(255, 0, 0, 0.5); padding: 20px;">
+            <p style="color: black;">
+                Only the background color has alpha transparency.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- 15. transparent -->
+    <div class="demo-container">
+        <h2 class="heading">15. transparent</h2>
+
+        <div style="background-color: transparent; border: 2px solid black; padding: 20px;">
+            This box has a transparent background.
+        </div>
+
+        <div style="background-color: red; padding: 20px;">
+            This box has a red background.
+        </div>
+    </div>
+
+
+    <!-- 16. currentColor -->
+    <div class="demo-container">
+        <h2 class="heading">16. currentColor</h2>
+
+        <div style="color: blue; border: 3px solid currentColor; padding: 20px;">
+            The border uses the same color as the text through currentColor.
+        </div>
+
+        <p style="color: crimson; border-bottom: 3px solid currentColor;">
+            The underline-like border automatically matches the text color.
+        </p>
+    </div>
+
+
+    <!-- 17. Linear Gradient -->
+    <div class="demo-container">
+        <h2 class="heading">17. Linear Gradient</h2>
+
+        <div style="background: linear-gradient(to right, red, yellow); padding: 50px;">
+            Horizontal gradient from red to yellow.
+        </div>
+
+        <br>
+
+        <div style="background: linear-gradient(to bottom, blue, purple); padding: 50px;">
+            Vertical gradient from blue to purple.
+        </div>
+    </div>
+
+
+    <!-- 18. Gradient direction -->
+    <div class="demo-container">
+        <h2 class="heading">18. Gradient Directions</h2>
+
+        <div style="background: linear-gradient(45deg, red, blue); padding: 50px;">
+            45-degree gradient.
+        </div>
+
+        <br>
+
+        <div style="background: linear-gradient(90deg, orange, pink); padding: 50px;">
+            90-degree gradient.
+        </div>
+
+        <br>
+
+        <div style="background: linear-gradient(180deg, green, yellow); padding: 50px;">
+            180-degree gradient.
+        </div>
+    </div>
+
+
+    <!-- 19. Multiple color stops -->
+    <div class="demo-container">
+        <h2 class="heading">19. Multiple Gradient Color Stops</h2>
+
+        <div style="background: linear-gradient(to right, red, orange, yellow, green, blue, purple); padding: 50px;">
+            Rainbow gradient.
+        </div>
+    </div>
+
+
+    <!-- 20. Radial Gradient -->
+    <div class="demo-container">
+        <h2 class="heading">20. Radial Gradient</h2>
+
+        <div style="background: radial-gradient(circle, yellow, orange, red); padding: 50px;">
+            Circular radial gradient.
+        </div>
+
+        <br>
+
+        <div style="background: radial-gradient(ellipse, white, blue); padding: 50px;">
+            Elliptical radial gradient.
+        </div>
+    </div>
+
+
+    <!-- 21. Conic Gradient -->
+    <div class="demo-container">
+        <h2 class="heading">21. Conic Gradient</h2>
+
+        <div style="background: conic-gradient(red, yellow, green, blue, purple, red); width: 250px; height: 250px; border-radius: 50%;">
+        </div>
+    </div>
+
+
+    <!-- 22. Gradient with transparency -->
+    <div class="demo-container">
+        <h2 class="heading">22. Gradient with Transparency</h2>
+
+        <div style="background: linear-gradient(to right, rgba(255, 0, 0, 1), rgba(255, 0, 0, 0)); padding: 50px;">
+            Red gradually becomes transparent.
+        </div>
+    </div>
+
+
+    <!-- 23. Background color on hover concept -->
+    <div class="demo-container">
+        <h2 class="heading">23. Color and Hover</h2>
+
+        <p>
+            Hover effects require a CSS pseudo-class, so they cannot be
+            directly applied using an inline style attribute.
+        </p>
+
+        <button style="background-color: royalblue; color: white; border: none; padding: 15px;">
+            Static Blue Button
+        </button>
+    </div>
+
+
+    <!-- 24. Color combinations -->
+    <div class="demo-container">
+        <h2 class="heading">24. Text and Background Color Combinations</h2>
+
+        <div style="background-color: black; color: white; padding: 20px;">
+            White text on black background.
+        </div>
+
+        <br>
+
+        <div style="background-color: navy; color: white; padding: 20px;">
+            White text on navy background.
+        </div>
+
+        <br>
+
+        <div style="background-color: lightyellow; color: darkred; padding: 20px;">
+            Dark red text on light yellow background.
+        </div>
+
+        <br>
+
+        <div style="background-color: lightgray; color: black; padding: 20px;">
+            Black text on light gray background.
+        </div>
+    </div>
+
+
+    <!-- 25. Color using CSS variables -->
+    <div class="demo-container">
+        <h2 class="heading">25. CSS Color Variables</h2>
+
+        <div style="--primary-color: teal; background-color: var(--primary-color); color: white; padding: 20px;">
+            This box uses a CSS variable for its background color.
+        </div>
+
+        <p>
+            Variables must be declared and reused through CSS.
+            This example declares a variable inline and uses it inline.
+        </p>
+    </div>
+
+
+    <!-- 26. color-mix -->
+    <div class="demo-container">
+        <h2 class="heading">26. color-mix()</h2>
+
+        <p style="color: color-mix(in srgb, red 50%, blue 50%);">
+            Mix of red and blue.
+        </p>
+
+        <p style="color: color-mix(in srgb, red 75%, white 25%);">
+            Red mixed with white.
+        </p>
+
+        <p style="color: color-mix(in srgb, blue 50%, white 50%);">
+            Blue mixed with white.
+        </p>
+    </div>
+
+
+</body>
+</html>
+```

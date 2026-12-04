@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+        body{
+            margin: 0;
+            min-height: 100vh;
+            background-image: url(q8.jpeg);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .c{
+            display: flex;
+            align-items:center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .login{
+            width: 550px;
+            background-color: rgba(0,0,0,0.7);
+            padding: 30px;
+            border-radius: 5px;
+            color: white;
+        }
+        .login h3{
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .login input[type="email"],
+        .login input[type="password"]
+        {
+            width: 100%;
+            height: 45px;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 18px;
+            display: block;
+            border: none;
+            border-bottom: 3px solid white;
+            outline: none;
+            background: transparent;
+            color: white;
+        }
+
+        .terms{
+            margin: 25px 0;
+            font-size: 18px;
+        }
+        .terms input{
+            vertical-align: middle;
+            margin-right: 5px;
+        }
+        .terms label{
+            vertical-align: middle;}
+        .login button{
+            width: 100%;
+            height: 45px;
+            margin-top:15px;
+            font-size: 18px;
+            font-weight: bold;
+            border: 2px solid white;
+            border-radius: 7px;
+            background-color:green ;
+            color: white;
+            cursor: pointer;
+        }
+        .login button:hover{
+            background-color: lightgreen;
+        }
+        .p{
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: block;
+            margin: -100px auto 30px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <div class="c">
+    <div class="login">
+        <img src="q8img.jpg" class="p">
+        <h3>Login Window</h3>
+        <form >
+        <input type="email" placeholder="Your email Address">
+        <input type="password" placeholder="Your Password">
+        <div class="terms ">
+            <input type="checkbox" id="Terms"><label for="Terms">Agree With <u>Terms and condition</u></label>
+        </div>
+        <button type="submit" >Login</button>
+        </form>
+    </div>
+    </div>
+</body>
+</html>

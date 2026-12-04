@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Website</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #20a5b5;
+        }
+
+        .container {
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        /* Navigation bar */
+        #navbar {
+            display: flex;
+            margin: 15px 25px;
+            background-color: #080e14;
+            border: 2px solid #333;
+            box-shadow: 2px 3px 5px black;
+        }
+
+        #navbar > a,
+        .dropdown > a {
+            flex: 1;
+            text-align: center;
+            padding: 12px 10px;
+            color: white;
+            text-decoration: none;
+            border-right: 1px solid #777;
+            font-size: 14px;
+        }
+
+        /* Product dropdown */
+        .dropdown {
+            position: relative;
+            flex: 1;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: #263640;
+            z-index: 1;
+            box-shadow: 2px 3px 4px black;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 10px;
+            color: white;
+            text-decoration: none;
+            border: 1px solid #777;
+            font-size: 14px;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Slider buttons */
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: none;
+            background-color: #174c54;
+            color: white;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+       
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <nav id="navbar">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+
+            <div class="dropdown">
+                <a href="#">Product</a>
+
+                <div class="dropdown-content">
+                    <a href="#">Product 1</a>
+                    <a href="#">Product 2</a>
+                    <a href="#">Product 3</a>
+                    <a href="#">Product 4</a>
+                </div>
+            </div>
+
+            <a href="#">Services</a>
+            <a href="#">Contact</a>
+            <a href="#">Users</a>
+            <a href="#">Login</a>
+        </nav>
+
+       
+    </div>
+
+</body>
+</html>

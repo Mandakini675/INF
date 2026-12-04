@@ -1,0 +1,313 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete CSS Font and Text Properties</title>
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"> -->
+    <style>
+        @font-face {
+            font-family: "CustomFont";
+            src: url("myfont.ttf");
+        }
+        .heading {
+            background-color: rgb(92, 92, 161);
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 style="text-align: center;">CSS Fonts & Text Properties</h1>
+
+
+    <!-- 1. font-family -->
+    <div >
+        <h2 class="heading">1. font-family</h2>
+
+        <p style="font-family: Arial;">
+            This text uses Arial font.
+        </p>
+
+        <p style="font-family: Georgia;">
+            This text uses Georgia font.
+        </p>
+        <p style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">THIS is my cs profile</p>
+    </div>
+
+
+    <!-- 2. Generic font families -->
+    <div >
+        <h2 class="heading">2. Generic Font Families</h2>
+
+        <p style="font-family: serif;">
+            Serif: This text uses a serif font.
+        </p>
+
+        <p style="font-family: sans-serif;">
+            Sans-serif: This text uses a sans-serif font.
+        </p>
+
+        <p style="font-family: monospace;">
+            Monospace: This text uses a monospace font.
+        </p>
+
+        <p style="font-family: cursive;">
+            Cursive: This text uses a cursive font.
+        </p>
+
+        <p style="font-family: fantasy;">
+            Fantasy: This text uses a fantasy font.
+        </p>
+
+        <p style="font-family: system-ui;">
+            System UI: This text uses the system interface font.
+        </p>
+    </div>
+
+
+    <!-- 3. Font fallback stack -->
+    <div >
+        <h2 class="heading">3. Font Fallback Stack</h2>
+
+        <p style="font-family: 'Trebuchet MS', Arial, sans-serif;">
+            This text uses Trebuchet MS if available.
+            Otherwise, Arial or a sans-serif font is used.
+        </p>
+    </div>
+
+
+    <!-- 4. font-size -->
+    <div >
+        <h2 class="heading">4. font-size</h2>
+
+        <p style="font-size: 16px;">
+            This text is sixteen pixels.
+        </p>
+
+        <p style="font-size: 24px;">
+            This text is twenty-four pixels.
+        </p>
+
+        <div style="font-size: 20px;">
+            Parent font size is 20px.
+
+            <p style="font-size: 2em;">
+                2em = 40px relative to parent.
+            </p>
+        </div>
+
+        <p style="font-size: 2rem;">
+            2rem = relative to root font size.
+        </p>
+
+        <p style="font-size: 150%;">
+            150% font size.
+        </p>
+
+        <p style="font-size: 5vw;">
+            This font size depends on viewport width.
+        </p>
+    </div>
+
+
+    <!-- 5. clamp -->
+    <div >
+        <h2 class="heading">5. clamp()</h2>
+
+        <h1 style="font-size: clamp(20px, 5vw, 60px);">
+            Responsive Heading
+        </h1>
+
+        <p>
+            The font size will not go below 20px or above 60px.
+        </p>
+    </div>
+
+
+    <!-- 6. font-weight -->
+    <div >
+        <h2 class="heading">6. font-weight</h2>
+
+        <p style="font-weight: 100;">100 - Thin</p>
+        <p style="font-weight: 300;">300 - Light</p>
+        <p style="font-weight: 400;">400 - Normal</p>
+        <p style="font-weight: 500;">500 - Medium</p>
+        <p style="font-weight: 700;">700 - Bold</p>
+        <p style="font-weight: 900;">900 - Black</p>
+    </div>
+
+
+    <!-- 7. font-style -->
+    <div >
+        <h2 class="heading">7. font-style</h2>
+
+        <p style="font-style: normal;">
+            font-style: normal
+        </p>
+
+        <p style="font-style: italic;">
+            font-style: italic
+        </p>
+
+        <p style="font-style: oblique;">
+            font-style: oblique
+        </p>
+    </div>
+
+
+    <!-- 8. font-variant -->
+    <div >
+        <h2 class="heading">8. font-variant</h2>
+
+        <p style="font-variant: normal;">
+            Welcome to CSS Typography
+            This text uses normal font variant.
+        </p>
+
+        <p style="font-variant: small-caps;">
+            This text demonstrates small caps.
+        </p>
+    </div>
+
+
+    <!-- 9. line-height -->
+    <div >
+        <h2 class="heading">9. line-height</h2>
+
+        <p style="line-height: 1;">
+            This paragraph has line height 1.
+            The lines are close together.
+            This makes the spacing compact.
+        </p>
+
+        <p style="line-height: 1.5;">
+            This paragraph has line height 1.5.
+            The spacing between lines is more comfortable.
+            This is commonly used for readable paragraphs.
+        </p>
+        <hr>
+        <p style="line-height: 6;">
+            
+            This paragraph has line height 2.
+            Notice the extra space between lines.
+            The text appears more spread out.
+           
+        </p>
+        <hr>
+    </div>
+
+
+    <!-- 10. letter-spacing -->
+    <div>
+        <h2 class="heading">10. letter-spacing</h2>
+
+        <p style="letter-spacing: normal;">
+            Normal letter spacing.
+        </p>
+
+        <p style="letter-spacing: 3px;">
+            Letter spacing of 3px.
+        </p>
+
+        <p style="letter-spacing: -1px;">
+            Negative letter spacing.
+        </p>
+    </div>
+
+
+    <!-- 11. word-spacing -->
+    <div >
+        <h2 class="heading">11. word-spacing</h2>
+
+        <p style="word-spacing: normal;">
+            Normal spacing between words.
+        </p>
+
+        <p style="word-spacing: 10px;">
+            Extra spacing between these words.
+        </p>
+
+        <p style="word-spacing: -3px;">
+            Reduced spacing between these words.
+        </p>
+    </div>
+
+
+    <!-- 12. font shorthand -->
+     <!-- font: font-style font-variant font-weight font-stretch
+      font-size/line-height font-family; -->
+    <div>
+        <h2 class="heading">12. font shorthand</h2>
+
+        <p style="font: italic bold 20px/1.5 Arial, sans-serif;">
+            This text uses multiple font properties through shorthand.
+        </p>
+    </div>
+
+
+    <!-- 13. Google Fonts -->
+    <div>
+        <h2 class="heading">13. Google Fonts</h2>
+
+        <p style="font-family: Roboto, sans-serif; font-weight: 700;">
+            This text uses Roboto from Google Fonts.
+        </p>
+
+        <p style="font-family: 'Playfair Display', serif; font-style: italic;">
+            This text uses Playfair Display.
+        </p>
+    </div>
+
+
+    <!-- 14. text-transform -->
+    <div>
+        <h2 class="heading">14. text-transform</h2>
+
+        <p style="text-transform: uppercase;">
+            This text becomes uppercase.
+        </p>
+
+        <p style="text-transform: lowercase;">
+            THIS TEXT BECOMES LOWERCASE.
+        </p>
+
+        <p style="text-transform: capitalize;">
+            every word starts with a capital letter.
+        </p>
+    </div>
+
+
+    <!-- 15. text-decoration -->
+    <div >
+        <h2 class="heading">15. text-decoration</h2>
+
+        <p style="text-decoration: underline;">
+            Underlined text.
+        </p>
+
+        <p style="text-decoration: overline;">
+            Overlined text.
+        </p>
+
+        <p style="text-decoration: line-through;">
+            Strikethrough text.
+        </p>
+
+        <p style="text-decoration: none;">
+            No text decoration.
+        </p>
+    </div>
+
+
+    <!-- 16. text-decoration style -->
+    <div >
+        <h2 class="heading">16. text-decoration-style</h2>
+
+        <p style="text-decoration: underline solid;">
+            Solid underline.
+        </p>
+
+        <p style="text-decoration: underline;">this is </p>

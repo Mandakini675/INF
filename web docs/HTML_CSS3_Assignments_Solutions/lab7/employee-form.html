@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Employee Details</title>
+    <style>
+        body {
+            background: skyblue
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 80%
+        }
+
+        td {
+            border: 1px solid;
+            padding: 10px
+        }
+
+        td:first-child {
+            font-weight: bold;
+            width: 40%
+        }
+    </style>
+</head>
+
+<body>
+    <form action="mailto:empinfo@capgemini.com" method="post" enctype="text/plain">
+        <table>
+            <tr>
+                <td>Name</td>
+                <td><input name="name" maxlength="20" required></td>
+            </tr>
+            <tr>
+                <td>Employee Code</td>
+                <td><input name="code" maxlength="4" required></td>
+            </tr>
+            <tr>
+                <td>Department</td>
+                <td><label><input type="radio" name="department" value="Admin">Admin</label><br><label><input
+                            type="radio" name="department" value="HR">HR</label><br><label><input type="radio"
+                            name="department" value="Technical">Technical</label><br><label><input type="radio"
+                            name="department" value="Accounts">Accounts</label></td>
+            </tr>
+            <tr>
+                <td>Date of Joining</td>
+                <td><input type="date" name="joining-date"></td>
+            </tr>
+            <tr>
+                <td>Address</td>
+                <td><textarea name="address"></textarea></td>
+            </tr>
+            <tr>
+                <td>Training programs attended</td>
+                <td><label><input type="checkbox" name="attended" value="HTML/DHTML">HTML/DHTML</label><br><label><input
+                            type="checkbox" name="attended" value="Java">Java</label><br><label><input type="checkbox"
+                            name="attended" value="Client/Server">Client/Server</label><br><label><input type="checkbox"
+                            name="attended" value=".NET">.NET</label></td>
+            </tr>
+            <tr>
+                <td>Training program need to attend</td>
+                <td><select name="training">
+                        <option>JavaScript</option>
+                        <option>Python</option>
+                        <option>Java</option>
+                        <option>HTML/CSS</option>
+                    </select></td>
+            </tr>
+            <tr>
+                <td>Send information at</td>
+                <td><a href="mailto:empinfo@capgemini.com">empinfo@capgemini.com</a></td>
+            </tr>
+        </table><button type="submit">Submit</button><button type="reset">Reset</button>
+    </form>
+</body>
+
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Candidate Information</title>
+    <style>
+        body {
+            background: #87ceeb
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 90%
+        }
+
+        td {
+            border: 1px solid;
+            padding: 8px
+        }
+
+        td:first-child {
+            font-weight: bold;
+            width: 40%
+        }
+    </style>
+</head>
+
+<body>
+    <h1 style="text-align:center">Candidate Information</h1>
+    <form>
+        <table>
+            <tr>
+                <td>Name: *</td>
+                <td><input required maxlength="15" pattern="[A-Za-z ]+" placeholder="Name (letters only)"></td>
+            </tr>
+            <tr>
+                <td>Password: *</td>
+                <td><input type="password" required maxlength="15" placeholder="Password"></td>
+            </tr>
+            <tr>
+                <td>Phone number: *</td>
+                <td><input type="tel" required pattern="[0-9]{10}" placeholder="10-digit phone number"></td>
+            </tr>
+            <tr>
+                <td>Gender: *</td>
+                <td><label><input type="radio" name="gender" required>Male</label> <label><input type="radio"
+                            name="gender">Female</label></td>
+            </tr>
+            <tr>
+                <td>Date of Birth: *</td>
+                <td><input type="date" required max="2026-12-01"></td>
+            </tr>
+            <tr>
+                <td>Email: *</td>
+                <td><input type="email" required placeholder="name@example.com"></td>
+            </tr>
+            <tr>
+                <td>Highest Qualification: *</td>
+                <td><input list="qualifications" required placeholder="Select qualification"><datalist
+                        id="qualifications">
+                        <option>B.Tech</option>
+                        <option>M.Tech</option>
+                        <option>MBA</option>
+                        <option>MCA</option>
+                        <option>MSc</option>
+                        <option>MA</option>
+                        <option>BSc</option>
+                    </datalist></td>
+            </tr>
+            <tr>
+                <td>Courses interested in: *</td>
+                <td><label><input type="checkbox" name="course">Java</label><label><input type="checkbox"
+                            name="course">HTML5</label><label><input type="checkbox"
+                            name="course">CSS3</label><label><input type="checkbox" name="course">Angular</label></td>
+            </tr>
+            <tr>
+                <td>Comments</td>
+                <td><textarea placeholder="Degree / External certificates" rows="4"></textarea></td>
+            </tr>
+            <tr>
+                <td>Upload degree / certificates: *</td>
+                <td><input type="file" required multiple></td>
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align:center"><button type="submit">Submit Information</button> <button
+                        type="reset">Clear</button></td>
+            </tr>
+        </table>
+        <p style="text-align:center;color:darkred">All fields marked (*) are mandatory</p>
+    </form>
+</body>
+
+</html>

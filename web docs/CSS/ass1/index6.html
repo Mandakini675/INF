@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard</title>
+    <style>
+        body{
+            margin-top: 1.5%;
+            margin-left: 0;
+        }
+        .container{
+            display: flex;
+            margin: 0;
+
+        }
+        #sidebox{
+            background-color: rgb(14, 50, 49);
+            width: 24%;
+            min-height: 100vh;
+        }
+        .main{
+           display: flex;
+           flex-direction: column;
+           background-color: rgb(220, 219, 217);
+           width: 100%;
+            
+        }
+        
+    
+        h1{    
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+        .f{
+            margin-top: 30px;
+            padding-left: 20px;
+            padding-bottom: 20px;
+            color: antiquewhite;
+            
+
+        }
+        li a{
+            
+            text-decoration: none;
+            display: block;
+            margin-bottom: 15%;
+            color: antiquewhite;
+            font-size: 20px;
+           
+        }
+        li{
+            list-style: none;
+        }
+        #divs3{
+            display: flex;  
+        }
+        .card{
+            color: rgb(20, 10, 10);
+            background-color: rgb(242, 237, 247);
+            height: 92px;
+            width: 252px;
+            margin: 15px;
+            border-radius: 10px;
+            flex-direction: row;
+            text-align: center;
+        }
+        
+       
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id ="sidebox" class="sidebar">
+            <h2 class="f">MY Dashboard</h2>
+            <ul>
+                <li><a href="">Home</a></li>
+                <li><a href="">Profile</a></li>
+                <li><a href="">Setting</a></li>
+                <li><a href="">Messages</a></li>
+                <li><a href="">Notifications</a></li>
+                <li><a href="">Logout</a></li>
+            </ul>
+        </div>
+        <div id="mainbox" class="main">
+
+            <h1 class="s">Welcome to the Dashboard</h1>
+            <div id="divs3">
+                <div id="box1" class="card">
+                    <h2>25005</h2>
+                    <p>Total Order</p>
+                </div>
+                <div id="box2" class="card">
+                    <h2>436</h2>
+                    <p>Total Sale</p>    
+                </div>
+                <div id="box3" class="card">
+                    <h2>454</h2>
+                    <p>Total Customer</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>

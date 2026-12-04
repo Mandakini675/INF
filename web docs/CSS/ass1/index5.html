@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign page</title>
+    <style>
+        body{
+            background-color: rgb(183, 71, 71);
+        }
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            color: aliceblue;
+            /* text-align: center; */
+        }
+
+        .container h2 {
+
+            text-align: center;
+           
+        }
+        .form{
+            background-color: bisque;
+            width: 50%;
+            padding-left: 20px;
+            position: relative;
+            left: 30%;
+            color: rgb(133, 111, 85);
+            /* display: flex; */
+            /* justify-content: center;
+            text-align: center;
+            flex-direction: column; */
+        }
+
+        form {
+            padding: 20PX auto 45PX;
+            width: 1005%;
+            border-radius: 1.5%;
+            font-size: 15PX;
+        }
+
+        label {
+            padding-top: 4%;
+            padding-left: 2%;
+            padding-bottom: 10PX;
+            display: block;
+            font-size: medium;
+           
+        }
+        .signup{
+            display: block;
+            margin-top: 10px;
+            width: 180px;
+            background-color: rgb(125, 38, 73);
+            border-radius: 10px;
+            color: aliceblue;
+        }
+        input{
+            padding: 8px;
+            margin-bottom: 14px;
+            padding-left: 3%;
+        }
+        h5{
+            padding-bottom: 5%;
+        }
+        h5 a{
+            text-decoration: none;
+            color: rgb(97, 32, 52);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Sign Up</h2>
+        <form action="#" class="form">
+            <label for="user">Username</label>
+            <input type="text" name="username" id="user" placeholder="Enter YOUR Username" required>
+            
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" placeholder="Enter your email">
+            
+            <label for="pass">Password</label>
+            <input type="password" name="pass" id="pass" placeholder="Enter your password">
+            
+            <label for="pass">Confirm password</label>
+            <input type="password" name="pass" id="pass" placeholder="Enter your password">
+            
+            <button  class="signup">Sign Up</button>
+            <h5>Already have an account ? <a href="index4.html">LOG IN</a></h5>
+        </form>
+    </div>
+</body>
+
+</html>

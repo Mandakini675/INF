@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login web</title>
+    <style> 
+        /* Applies to every element */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        /* Main parent container */
+        .container {
+            position: relative;
+            min-height: 100vh;
+            min-height: 100svh;
+            width: 100%;
+            
+            display: grid;
+            place-items: center;
+
+            overflow: hidden;
+        }
+
+        /* Background image */
+        .container img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Login box */
+        .login-box {
+            position: relative;
+            z-index: 1;
+
+            width: min(90%, 420px);
+            padding: 30px;
+
+            background-color: rgba(32, 102, 88, 0.75);
+            border-radius: 8px;
+        }
+
+        /* Heading */
+        .login-box h2 {
+            text-align: center;
+            color: white;
+            margin: 0 0 25px;
+        }
+
+        /* Form layout */
+        .login-box form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /*Input fields */
+        .login-box input[type="email"],
+        .login-box input[type="password"] {
+            width: 100%;
+            padding: 13px;
+            font-size: 16px;
+        }
+
+        /* Terms section */
+        .terms {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: white;
+            flex-wrap: wrap;
+        }
+
+        .terms input {
+            margin: 0;
+        }
+
+        /* Login button */
+        #btnlogin {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+
+            background-color: #e98b16;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #btnlogin:hover {
+            background-color: #d4770b;
+        }
+
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <img src="C:\Users\MANDAKINI\OneDrive\Desktop\Infobeans-19\web docs\CSS\download.jpg" alt="">
+    <div class="login-box">
+        <h2>LOGIN WINDOW</h2>
+        <form>
+            <input type="email"
+                   placeholder="Your Email Address">
+            <input type="password"
+                   placeholder="Your Password">
+            <div class="terms">
+                <input type="checkbox" id="terms">
+
+                <label for="terms">
+                    Agree With
+                    <a href="#">Terms And Conditions</a>
+                </label>
+            </div>
+
+            <button type="submit" id="btnlogin">
+                Login
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

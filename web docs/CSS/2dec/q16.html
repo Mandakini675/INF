@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Head</title>
+    <style>
+        body{
+            background-color: aqua;
+        }
+        nav{
+            background-color: black;
+            padding: 1px;
+            gap:5px;
+            border-bottom: 5px solid orange;
+            
+
+        }
+        nav ul{
+            display: flex;
+        }
+        nav ul li{
+            list-style: none;
+            position:relative;
+            border-right: 2px solid white;
+        }
+        nav ul li a{
+            text-decoration: none;
+            color:white;
+            padding:15px 25px;
+        }
+        nav ul li ul{
+            display: none;
+            position:absolute;
+            top:100%;
+            left:0;
+            padding:0;
+            background-color: black;
+            width:100px;
+            border: 2px solid orange;
+        }
+        nav ul li ul li{
+            display: block;
+            width: 100%;
+            border-bottom: 2px solid orange;
+            color:white;
+        }
+        nav ul li:hover ul{
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div>
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li>
+                <a href="#">Product</a>
+            <ul>
+                <li>Product1</li>
+                <li>Product2</li>
+                <li>Product3</li>
+                <li>Product4</li>
+            </ul>
+            </li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Users</a></li>
+            <li><a href="#">Login</a></li>
+        </ul>
+</nav>
+</div>
+</body>
+</html>
