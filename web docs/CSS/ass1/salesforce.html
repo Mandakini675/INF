@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salesforce</title>
+    <!--styling started here-->
+    <style>
+        *{
+            margin: 0%;
+            padding: 0%;
+            box-sizing: border-box;
+            font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        html,body{
+            height: 100%;
+            width: 100%;
+        }
+        #main{
+            height: 100%;
+            width: 100%;
+            
+        }
+        #header{
+            height: 10%;
+            width: 100%;
+            position: fixed;
+            display: flex;
+            align-items: center;
+
+        }
+        #logo{
+            height: 70%;
+        }
+        #logo img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .texts{
+            color: rgb(35, 31, 83);
+            margin:10px;
+            display: flex;
+        }
+        #contactdetails{
+            margin-left: 40px;
+            font-weight: lighter;
+        }
+        #fakeheader{
+            height: 10%;
+            width: 100%;
+        }
+        #page1{
+            height: 90%;
+            width: 100%;
+            background-color: salmon;
+        }
+        #page2{
+            height: 90%;
+            width: 100%;
+            background-color: rgb(36, 35, 35);
+        }
+    </style>
+</head>
+<body>
+    <div id="main">
+        <div id="header">
+            <div id="logo">
+                <img src="https://c.salesforce.com/digital/@sfdc-www-emu/idx-assets/v1-stable/images/salesforce_logo.svg"
+                 >
+            </div>
+            <div class="texts"><p>Products</p></div>
+            <div class="texts"><p>Industries</p></div>
+            <div class="texts"><p>Customers</p></div>
+            <div class="texts"><p>Learning</p></div>
+            <div class="texts"><p>Support</p></div>
+            <div class="texts" >
+                <p>More</p>
+                <p>ic</p>
+            </div>
+            <div id="contactdetails">
+                <p>Contact Us</p>
+                <p>0000-000-0000</p>
+            </div>
+            <div class="icon"></div>
+            <div class="icon"></div>
+            <div id="login"></div>
+            <div id="try"></div>
+            
+        </div>
+        <div id="fakeheader"></div><!--this is for fixed as our page one starting from margin 0 so we are keeping on hold so our page will work efficiently -->
+        <div id="page1"></div>
+        <div id="page2"></div>
+
+    </div>
+</body>
+</html>

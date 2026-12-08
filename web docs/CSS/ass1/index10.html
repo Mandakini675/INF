@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calc</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .row {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 5px;
+        }
+        main{
+            background-color: rgb(149, 152, 152);
+            display: flex;
+            flex-direction: column;
+            height: 52vh;
+            width: min(90vw, 320px);
+            padding: 10px;
+
+            
+        }
+        button {
+            flex: 1;
+            width: 50px;
+            height: 50px;
+            margin: 2px;
+            background-color: rgb(112, 53, 82);
+            color: whitesmoke;
+        }
+        .display input{
+            margin-bottom: 5px;
+            height: 50px;
+            width: 97%;
+        }
+
+    </style>
+</head>
+<body>
+
+    <main class="calculator">
+
+        <!-- Display section -->
+        <div class="display">
+            <input type="text" id="screen" value="0" readonly>
+        </div>
+
+        <!-- Buttons section -->
+        <div class="keypad">
+                <div class="row">
+                <button>C</button>
+                <button>%</button>
+                <button>⌫</button>
+                <button>/</button>
+            </div>
+
+            <div class="row">
+                <button>7</button>
+                <button>8</button>
+                <button>9</button>
+                <button>*</button>
+            </div>
+
+            <div class="row">
+                <button>4</button>
+                <button>5</button>
+                <button>6</button>
+                <button>-</button>
+            </div>
+
+            <div class="row">
+                <button>1</button>
+                <button>2</button>
+                <button>3</button>
+                <button>+</button>
+            </div>
+
+            <div class="row">
+                <button>00</button>
+                <button>0</button>
+                <button>.</button>
+                <button>=</button>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Dashboard</title>
+    <style>
+        body{
+            margin: 0;
+        }
+        .container{
+            display: flex;
+            margin: 0;
+            
+        }
+        .sidebar{
+            
+            text-align: justify;
+            width: 30%;
+            min-height: 100vh;
+            color: aliceblue;
+            background-color: rgb(51, 154, 51);
+        }
+        li{
+            list-style: none;
+        }
+        li a{
+            display: inline-block;
+            text-decoration: none;
+            background-color: rgb(125, 168, 147);
+            padding: 5px 10px;
+            margin-top: 8px;
+            border-radius: 2px;
+            color: aliceblue;
+           
+        }
+        h1{
+            padding: 17px;
+        }
+        .maindiv{
+            width: 100%;
+            background-color: rgb(192, 197, 195);
+            color: rgb(49, 165, 67);
+            text-align: center;
+            
+
+        }
+        .box{
+            margin: 10px;
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 8px;
+        }
+        .box div{
+            background-color: rgb(231, 237, 237);
+            width: calc(50%-4px);
+            height: 70px;
+            border-radius: 4px;
+            align-content: start;   
+        }
+        p{
+            color: black;
+            margin-top: 6px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h2>School Dashboard</h2>
+
+            <ul>
+                <li><a href="">Dashboard</a></li>
+                <li><a href="">Students</a></li>
+                <li><a href="">Teachers</a></li>
+                <li><a href="">Classes</a></li>
+                <li><a href="">Exams</a></li>
+                <li><a href="">Library</a></li>
+                <li><a href="">Setting</a></li>
+                
+            </ul>
+        </div>
+        <div class="maindiv">
+            <h1>Welcome TO the school Dashboard</h1>
+            <div class="box">
+                <div>
+                    <p>Total Students</p>
+                    <h3>500</h3>
+                </div>
+                <div>
+                    <p>Total Teachers</p>
+                    <h3>50</h3>
+                </div>
+                <div>
+                    <p>Classes</p>
+                    <h3>20</h3>
+                </div>
+                <div>
+                    <p>Upcoming Exams</p>
+                    <h3>500</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>

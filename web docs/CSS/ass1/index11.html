@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Window</title>
+    <style>
+        *{
+            color: rgb(236, 224, 224);
+        }
+        body{
+            margin: 0%;
+            padding: 0%;
+
+        }
+        .container{
+            position: relative;
+            min-height: 100vh;
+            width: 100%;
+            display:flex;
+            align-items: center;
+            justify-content: center;            
+        }
+        .container img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+        .formcontainer{
+            position: relative;
+            z-index: 2;
+            background-color: rgba(15, 12, 12, 0.8);
+            text-align: center;
+            padding: 40px 20px 20px;
+            width: 50%;
+        }
+        form >input{
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid wheat;
+            outline: none;
+            
+            padding: 12px 5px;
+            margin-bottom: 30px;
+
+            color: aliceblue;
+            font-size: 16px;
+        }
+        form > input::placeholder {
+            color: lightgray;
+            font-size: 16px;
+        }
+        button{
+            display: block;
+            width: 100%;
+            height: 30px;
+            background-color: palevioletred;
+            color: antiquewhite;
+            margin-top: 20px;
+            border-radius: 10px;
+           
+        }
+        .agreement {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo {
+            position: absolute;
+            margin-left: 30%;
+            margin-top: -16%;
+
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="loginbackground.jpg" class="bg">
+        
+        <div class="formcontainer">
+            <img src="loginimg.jpg" alt="" class="logo" style="width: 100px; height: 100px; border-radius: 50%;">
+            <h2>Login Window</h2>
+            <form action="">
+                <input type="email" placeholder="Your Email Address">
+                <input type="password" placeholder="Your Password">
+                <div class="agreement">
+                    <input type="checkbox" id="agree">
+                    <label for="agree">
+                        Agree with <a href="">Terms & Conditions</a>
+                    </label>
+                </div>
+                <button>Login</button>
+            </form>
+        </div>
+    </div>
+    
+</body>
+</html>
