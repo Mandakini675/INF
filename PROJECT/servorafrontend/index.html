@@ -3,12 +3,508 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link href="/path/to/tailwind.css" rel="stylesheet">
+  <title>SERVORA</title>
+  <!-- <link href="/path/to/tailwind.css" rel="stylesheet"> -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+      * {
+          box-sizing: border-box;
+      }
+      html,body{
+        margin: 0%;
+        padding: 0%;
+        width: 100%;
+        min-height: 100%;
+      }
+      .main{
+          width: 100%;
+          min-height: 100%;
+          /* background-color:rgb(19, 19, 18); */
+          display: flex;
+          flex-direction: column;
+      }
+      .temp{
+        height: 88px;
+        width: 100px;
+        /* background-color: aqua; */
+
+      }
+      nav{
+        height: 13%;
+        width: 100%;
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        align-items: center;
+        padding: 0 30px;
+        background-color: rgba(255, 255, 255, 0.85);
+        }
+      .logo{
+          height: 70%;
+      }
+      .logo img{
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+      }
+      
+      ul{
+        display: flex;
+        list-style: none;
+        align-items: center;
+        /* justify-content: center; */
+        gap: 22px;
+        margin: 0;
+        padding: 0;
+      }
+      li a{
+        text-decoration: none;
+        white-space: nowrap;
+        /* font-size: 16px; */
+        color: rgba(6, 1, 1, 0.629);
+      }
+      #nav-buttons {
+          display: flex;
+          gap: 12px;
+          margin-left: auto;
+          align-items: center;
+          color: aliceblue;
+        /* background-color: brown; */
+      }
+      #btn1{
+        background-color:rgb(138, 90, 74) ;
+        color: aliceblue;
+      }
+      #btn2{
+        background-color:rgb(107, 45, 25) ;
+      }
+      .logo,#nav-buttons {
+          flex-shrink: 0;
+      }
+/* for main hero section */
+      .hero{
+        width: 100%;
+        height: 90vh;
+        display: flex;
+      }
+      .hero-content{
+        /* background-color: aqua; */
+        width: 45%;
+      }
+      .hero-tagline{
+        padding: 20px 10px;
+        padding: 4px;
+        margin: 70px 5px 10px 35px;
+        background-color: bisque;
+        color: rgb(121, 105, 87);
+        border-radius: 20px;
+        width: 60%;
+        text-align: center;
+        font-size: 12px;   
+        font-weight: 600;   
+      }
+      .hero-heading{
+          width: 90%;
+          padding: 10px;
+          margin: 25px 10px 5px 20px;
+      }
+      .hero-desc{
+          width: 90%;
+          padding: 10px;
+          margin-left: 20px;
+          margin-top: 30px;
+          color: rgb(151, 116, 116);
+          /* font-size: 14px; */
+      }
+      .hero-actions{
+        display: flex;
+        margin: 20px;
+
+      }
+      .hero-actions button{
+        width: 170px ;
+        height: 40px;
+        flex-shrink: 0;
+        border-radius: 10px;
+        /* background-color: rgb(122, 49, 24); */
+        margin-left: 5px;
+        margin-top: 50px;
+
+      }
+      .explore{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        white-space: nowrap;
+        background-color: rgb(122, 49, 24);
+        color: aliceblue;
+      }
+      .provide{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        white-space: nowrap;
+        border: 2px solid rgb(122, 49, 24);
+        color: rgb(122, 49, 24);
+        background-color: aliceblue;
+      }
+      .hero-image{
+        width: 55%;
+        height: 90vh;
+
+      }
+      .hero-image img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        padding-right: 10px;
+      }
+/* for categories  division */
+      .service-categories{
+        margin-top: 100px;
+        width: 100%;
+        height: auto;
+        /* background-color: aqua; */
+      }
+      .category-heading{
+        width: 85%;
+        margin: 0 auto;
+        padding: 20px;       
+      }
+      .category-container{
+        width: 85%;
+        margin: 0 auto;
+        height: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        align-items:center;
+      }
+      .category-card{
+        width: 250px;
+        min-height: 220px;
+        border-radius: 10px;
+        background-color: rgba(248, 248, 248, 0.945);
+        overflow: hidden;
+        
+      }
+      .category-card img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+      .category-card h3{
+          margin: 0;
+          padding: 10px 5px;
+          font-size: 16px;
+      }
+      .category-card {
+        transition: transform 0.3s ease, 
+                    box-shadow 0.3s ease, 
+                    border-color 0.3s ease;
+        border: 1px solid #E8DDD5;
+      }
+
+      .category-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(95, 25, 25, 0.12);
+        border-color: #e9e7e3;
+        cursor: pointer;
+      }
+/* the popular section  */
+      .popular-services{
+        margin-top: 100px;
+        width: 100%;
+        height: auto;
+      }
+      .popular-heading{
+        width: 85%;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .popular-container{
+        width: 85%;
+        margin: 0 auto;
+        height: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        align-items:center;
+      }
+      .popular-card{
+        width: 250px;
+        min-height: 220px;
+        border-radius: 10px;
+        background-color: rgba(248, 248, 248, 0.945);
+        overflow: hidden;
+        
+      }
+      .popular-card img{
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+      .popular-card h3{
+          margin: 0;
+          padding: 10px 5px;
+          font-size: 16px;
+      }
+      .footer{
+        width: 100%;
+        height: 40%;
+        background-color: #5F1919;
+        padding: 40px 0 20px;
+      }
+      .footer-container{
+        width: 90%;
+        /* max-width: 1200px; */
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: (4,1fr);
+        justify-content: space-between;
+        gap: 30px;
+      }
+      .footer-column{
+        flex: 1;
+      }
+      .footer-column ul {
+          list-style: none;
+          padding: 0;
+          margin: 15px 0 0;
+      }
+
+      .footer-column li {
+          margin-bottom: 12px;
+      }
+/* responsiveness */
+
+      @media (max-width: 768px) {
+        .hero {
+            flex-direction: column;
+            height: auto;
+        }
+
+        .hero-content,
+        .hero-image {
+            width: 100%;
+        }
+
+        .hero-image {
+            height: 300px;
+        }
+    }
+    </style>
+  
   <!-- ... -->
 </head>
 <body>
-  <!-- ... -->
-   <h1 class="text-3xl font-bold underline">heloo mandakini!1!</h1>
+ 
+<div class="main">
+  <nav>
+    <div class="logo">
+      <img src="C:\Users\MANDAKINI\OneDrive\Desktop\Infobeans-19\PROJECT\servorafrontend\25d96dc9-1528-4b2d-9876-c70868ffaf55.png" alt="">
+    </div>
+    <ul>
+      <li><a href="">Home</a></li>
+      <li><a href="">Services</a></li>
+      <li><a href="">How it works</a></li>
+      <li><a href="">About us</a></li>
+      <li><a href="">Contact</a></li>
+    </ul>
+    <div id="nav-buttons">
+      <button id="btn1" class="btn md:me-2" type="button">Login</button>
+      <button id = "btn2" class="btn-solid " type="button">Sign Up</button>
+    </div>
 
+  </nav>
+  <div class="temp"></div>
+<!-- this is hero section  -->
+  <section class="hero">
+    <div class="hero-content">
+        <p class="hero-tagline">YOUR SERVICES. YOUR CHOICE. YOUR SERVORA.</p>
+        <h1 class="hero-heading">Your everyday services, all in one place.</h1>
+
+        <p class="hero-desc">
+            Discover trusted local professionals, explore services,
+             and book the right expert for your everyday needs.
+        </p>
+        <div class="hero-actions">
+          <button class="explore">
+            <i class="bi bi-search"></i>
+            Explore Services</button>
+          <button class="provide">
+            <i class="bi bi-person-plus"></i>
+            Become Provider
+          </button>  
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="herosectionlogo.png" alt="">
+    </div>
+  </section>
+
+
+ <!--  this is  main categories section  -->
+  <section class="service-categories">
+    <div class="category-heading">
+        <h2>Explore Services</h2>
+        <p>Find the right professionals for your everyday needs.</p>
+    </div>
+    <div class="category-container">
+
+        <div class="category-card">
+            <img src="home.png" alt="Home Cleaning">
+            <h3>Home Cleaning</h3>
+        </div>
+
+        <div class="category-card">
+            <img src="plumbing.png" alt="Plumbing">
+            <h3>Plumbing</h3>
+        </div>
+
+        <div class="category-card">
+            <img src="electrician.png" alt="Electrical">
+            <h3>Electrical</h3>
+        </div>
+
+        <div class="category-card">
+            <img src="painting.png" alt="Painting">
+            <h3>Painting</h3>
+        </div>
+
+        <div class="category-card">
+            <img src="salon.png" alt="Salon and Beauty">
+            <h3>Salon & Beauty</h3>
+        </div>
+
+        <div class="category-card">
+            <img src="gardening.png
+            " alt="Gardening">
+            <h3>Gardening</h3>
+        </div>
+
+        <div class="category-card">
+            <img src="appliance2.png" alt="Appliance Repair">
+            <h3>Appliance Repair</h3>
+        </div>
+
+        <div class="category-card">
+            <img src="carpenter.png" alt="Carpentry">
+            <h3>Carpentry</h3>
+        </div>
+
+    </div>
+  </section>
+<!-- this is another section for popular services  -->
+  <section class="popular-services">
+    <div class="popular-heading">
+        <h2>Popular Services</h2>
+        <p>Discover services people frequently book.</p>
+    </div>
+
+    <div class="popular-container">
+
+        <div class="popular-card">
+            <div class="popular-image">
+                <img src="deepcleaning.jpg" alt="Bathroom Deep Cleaning">
+            </div>
+            <h3>Bathroom Deep Cleaning</h3>
+            <p>Home Cleaning</p>
+        </div>
+
+        <div class="popular-card">
+            <div class="popular-image">
+                <img src="tapandfaucet.jpg" alt="Tap and Faucet Repair">
+            </div>
+            <h3>Tap & Faucet Repair</h3>
+            <p>Plumbing</p>
+        </div>
+
+        <div class="popular-card">
+            <div class="popular-image">
+                <img src="faninstall.jpg" alt="Fan Installation">
+            </div>
+            <h3>Fan Installation</h3>
+            <p>Electrical</p>
+        </div>
+
+        <div class="popular-card">
+            <div class="popular-image">
+                <img src="acservice.jpg" alt="AC Servicing">
+            </div>
+            <h3>AC Servicing</h3>
+            <p>Appliance Repair</p>
+        </div>
+
+    </div>
+  </section>
+  
+  <footer class="footer">
+    <div class="footer-container">
+        <!-- Column 1: Brand Information -->
+        <div class="footer-column">
+            <h2>Servora</h2>
+            <p>Your everyday services, all in one place.</p>
+            <p>
+                Discover trusted local professionals and
+                book services with ease.
+            </p>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="catalogue.html">Service Catalogue</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 3: Popular Services -->
+        <div class="footer-column">
+            <h3>Popular Services</h3>
+            <ul>
+                <li><a href="#">Home Cleaning</a></li>
+                <li><a href="#">Plumbing</a></li>
+                <li><a href="#">Electrical</a></li>
+                <li><a href="#">Appliance Repair</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 4: Get Started -->
+        <div class="footer-column">
+            <h3>Get Started</h3>
+            <ul>
+                <li><a href="login.html">Customer Login</a></li>
+                <li><a href="customer-register.html">Register as Customer</a></li>
+                <li><a href="provider-register.html">Become a Provider</a></li>
+                <li><a href="contact.html">Contact Support</a></li>
+            </ul>
+        </div>
+    </div>
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+        <p>&copy; 2026 Servora. All rights reserved.</p>
+
+        <div class="footer-legal">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+        </div>
+    </div>
+
+  </footer>
+
+</div>
 </body>
 </html>
