@@ -51,16 +51,15 @@
           object-fit: contain;
       }
       
-      ul{
+      nav ul{
         display: flex;
         list-style: none;
         align-items: center;
-        /* justify-content: center; */
         gap: 22px;
         margin: 0;
         padding: 0;
       }
-      li a{
+      nav li a{
         text-decoration: none;
         white-space: nowrap;
         /* font-size: 16px; */
@@ -258,34 +257,42 @@
           padding: 10px 5px;
           font-size: 16px;
       }
+ /*the footer section -------------------->  */
       .footer{
-        width: 100%;
         height: 40%;
-        background-color: #5F1919;
-        padding: 40px 0 20px;
+        width: 100%;
+        background-color: rgb(219, 152, 70);
+        margin-top: 100px;
       }
       .footer-container{
+        padding: 30px;
         width: 90%;
-        /* max-width: 1200px; */
         margin: 0 auto;
-        display: grid;
-        grid-template-columns: (4,1fr);
+        display: flex;
         justify-content: space-between;
+        align-items: flex-start;
         gap: 30px;
       }
       .footer-column{
         flex: 1;
       }
-      .footer-column ul {
-          list-style: none;
-          padding: 0;
-          margin: 15px 0 0;
+      .footer-column ul{
+        display: block;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .footer-column li{
+        display: block;
+        margin-bottom: 10px;
+      }
+      .footer-column a{
+        display: block;
+        color: #E8DDD5;
+        text-decoration: none;
       }
 
-      .footer-column li {
-          margin-bottom: 12px;
-      }
-/* responsiveness */
+  /* responsiveness */
 
       @media (max-width: 768px) {
         .hero {
