@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contact</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        html,body{
+            padding: 0;
+            margin: 0;
+            width: 100%;
+            height: auto;
+
+        }
+        
+        .main{
+            width: 100%;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            /* background-color: #FBF7F2; */
+        }
+        
+        .navbar{
+            position: relative;
+            min-height: 100px;
+            width: 100%;
+            display: flex;
+            box-sizing: border-box;
+            padding: 0 40px;
+            align-items: center;
+            
+            justify-content: space-between;
+            padding-top: 10px;
+            /* background-color: rgba(255, 255, 255, 0.85); */
+        }
+        .navbar::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 30px;
+            right: 30px;
+            height: 1px;
+            background-color: #ddd;
+        }
+        .logo{
+            width: 170px;
+            height: 65px;
+            align-items: center;
+
+        }
+        .logo img{
+            height: 80%;
+            object-fit: contain;
+        }
+        .navbar ul{
+            display: flex;
+            flex-wrap: nowrap;
+            flex-shrink: 0;
+            list-style:none;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar li a{
+            font-size: 20px;
+            text-decoration: none;
+            white-space: nowrap;
+            color: #4e4846;
+
+        }
+        .navbar li:last-child a {
+            font-weight: 600;
+            color: #5c1d1d;
+        }
+        .form{
+            width: 40%;
+            /* min-width: 400px; */
+            min-height: 700px;
+            margin: 40px auto;
+            /* background-color: #cac8c7; */
+            box-sizing: border-box;
+            
+        }
+        .fillform{
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            
+        }
+        .form h1,.form p{
+            color: #5c1d1d;
+            text-align: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .fillform label{
+            font-size: 17px;
+            font-weight: 530;
+            font-family: Arial, sans-serif;
+        }
+        .fillform input{
+            width: 300px;
+            height: 45px;
+            /* box-sizing: border-box; */
+            padding: 7px;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            border: 1px solid rgb(173, 169, 169);
+            border-radius: 10px;
+            font-size: large;
+        }
+        .fillform textarea{
+            width: 300px;
+            height: 120px;
+            border: 1px solid rgb(173, 169, 169);
+            border-radius: 10px;
+            font-size: large;
+            padding: 10px;
+        }
+        .submitbtn{
+            width: 100px;
+            height: 44px;
+            border: none;
+            border-radius: 10px;
+            font-size: large;
+            margin-top: 20px;
+            background-color: #5c1d1d;
+            color: #ddd;
+            cursor: pointer;
+        }
+        .submitbtn:hover {
+            background-color: #431111;
+        }
+
+        .footer {
+            background-color: #cbad85;
+            padding: 40px 40px 15px;
+            color: #302B29;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .footer-brand {
+            width: 220px;
+        }
+
+        .footer-brand h2 {
+            color: #5F1919;
+            margin-top: 0;
+        }
+
+        .footer-brand p {
+            line-height: 1.6;
+            font-family: monospace;
+            font-weight: 800;
+            font-size: 12px;
+        }
+
+        .footer-column h3 {
+            color: #5F1919;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .footer-column ul,
+        .social-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-column li,
+        .social-links a {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a,
+        .social-links a {
+            color: #302B29;
+            text-decoration: none;
+            display: flex;
+            gap: 5px;
+        }
+
+        .footer-column a:hover,
+        .social-links a:hover {
+            color: #5F1919;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #A87932;
+            margin-top: 30px;
+            padding-top: 15px;
+        }
+
+
+
+    </style>
+</head>
+<body>
+<div class="main">
+    <nav class="navbar">
+        <div class="logo">
+            <img src="images/25d96dc9-1528-4b2d-9876-c70868ffaf55.png" alt="">
+           
+        </div>    
+    
+        <ul>
+        <li><a href="">Home |</a></li>
+        <li><a href="">About us |</a></li>
+        <li class="contact"><a href="">Contact Us</a></li>
+        </ul>
+
+    </nav>
+    <div class="form">
+        <h1>Get in Touch</h1>
+        <p>We'd love to hear from you. Send us a message and we'll get back to you.</p>
+        <form action="" class="fillform">
+            <label for="name">Full Name</label>
+            <input type="text" placeholder="Enter full name "  required>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email address" required>
+            <label for="phone">Enter Phone Number</label>
+            <input type="tel" placeholder="+91 Phone Number" required>
+            <label for="mssg">Enter Message</label>
+            <textarea name="text" id="mssg"  cols="3" placeholder="Enter message"></textarea>
+            <button class="submitbtn">Submit</button>
+        </form>
+    </div>
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+                <h2>SERVORA</h2>
+                <p>Making everyday services easier to discover and book.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="contactus.html">Contact Us</a></li>
+                    <li><a href="terms.html">Terms & Conditions</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>For Customers</h3>
+                <ul>
+                    <li><a href="catalogue.html">Browse Services</a></li>
+                    <li><a href="catalogue.html">Popular Categories</a></li>
+                    <li><a href="catalogue.html">Services Near You</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>For Professionals</h3>
+                <ul>
+                    <li><a href="provider-register.html">Register as a Professional</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Connect With Us</h3>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>Instagram
+                    </a>
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="bi bi-facebook"></i>Facebook
+                    </a>
+
+                    <a href="#" aria-label="LinkedIn">
+                        <i class="bi bi-linkedin"></i>LinkedIn
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Servora. All rights reserved.</p>
+        </div>
+
+    </footer>
+
+</div>
+    
+</body>
+</html>
