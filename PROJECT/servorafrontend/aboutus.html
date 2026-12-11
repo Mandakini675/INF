@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servora</title>
+
+    <style>
+        * {
+          box-sizing: border-box;
+        }
+        html,body{
+            margin: 0%;
+            padding: 0%;
+            width: 100%;
+            min-height: 100%;
+        }
+        .main{
+            width: 100%;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            background-color: #FBF7F2;
+        }
+         .navbar {
+            height: 90px;
+            min-height: 90px;
+            padding: 10px 20px;
+            box-sizing: border-box;
+            /* background-color: antiquewhite; */
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            width: 170px;
+            height: 75px;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .about-main{
+            width: 80%;
+            min-height: 300px;
+            padding: 50px 5%;
+            box-sizing: border-box;
+        }
+        .about-content{
+            width: 100%;
+            padding: 70px;
+            box-sizing: border-box;
+           
+        }
+        
+        .about-content p{
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            line-height: 1.8;
+            font-size: 20px;
+        }
+        .story-section{
+            display: flex;
+            align-items: center;
+            justify-content:space-between;
+            padding: 60px 8%;
+            gap: 40px;
+           
+            /* background-color: #ddbf9a; */
+        }
+        .story-content{
+            width: 55%;
+
+        }
+        .story-label{
+            color : #c1832e;
+            font-weight: bold;
+            letter-spacing: 2px;
+            border-radius: 4px;
+            
+        }
+        .story-content h2 {
+            font-size: 38px;
+            color: #302B29;
+        }
+
+        .story-content h2 span {
+            color: #5F1919;
+        }
+
+        .story-content p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #51443B;
+        }
+
+        .story-content h3 {
+            color: #5F1919;
+            font-size: 23px;
+        }
+
+        .story-highlights {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .story-highlights h4 {
+            color: #5F1919;
+            font-size: 16px;
+        }
+
+        .story-image {
+            width: 45%;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 380px;
+            display: block;
+            object-fit: contain;
+            border-radius: 20px;
+        }
+        .mission-vision{
+            display: flex;
+            background-color: #302B29;
+            /* border-radius: 15px; */
+        }
+        .mission,
+        .vision{
+            width: 50%;
+            padding: 20px;
+        }
+        .mission-vision h2{
+            color: #c0651f;
+            font-size: 30px;
+        }
+        .mission-vision p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: antiquewhite;
+        }
+         /*the footer section -------------------->  */
+      .footer{
+        height: 40%;
+        width: 100%;
+        background-color: rgb(219, 152, 70);
+        
+      }
+      .footer-container{
+        padding: 30px;
+        width: 90%;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 30px;
+      }
+      .footer-column{
+        flex: 1;
+      }
+      .footer-column ul{
+        display: block;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .footer-column li{
+        display: block;
+        margin-bottom: 10px;
+      }
+      .footer-column a{
+        display: block;
+        color: #E8DDD5;
+        text-decoration: none;
+      }
+
+
+    </style>
+</head>
+<body>
+<div class="main">
+    <nav class="navbar">
+        <div class="logo">
+            <a href="home.html" class="logo">
+                <img src="C:\Users\MANDAKINI\OneDrive\Desktop\Infobeans-19\PROJECT\servorafrontend\25d96dc9-1528-4b2d-9876-c70868ffaf55.png" alt="">
+            </a>
+        </div>    
+    </nav>
+    <section class="about-main">
+        <div class="about-content">
+            <h1>About Servora</h1>
+
+            <p>
+                Servora connects customers with skilled local professionals
+                for their everyday home and personal service needs.
+                <br>
+                <br>
+                We make discovering and booking services simpler and
+                more convenient.
+            </p>
+    </div>
+    </section>
+    <section class="story-section">
+
+        <div class="story-content">
+
+            <span class="story-label">OUR STORY</span>
+
+            <h2>The Idea Behind <span>Servora</span></h2>
+
+            <p>
+                Every home has moments when a little extra help
+                makes life easier — from fixing a tap to getting
+                your home professionally cleaned. But finding
+                the right person for the job isn't always simple.
+            </p>
+
+            <h3>That's where Servora comes in.</h3>
+
+            <p>
+                Servora aims to bridge the gap between people
+                who need reliable home and personal services
+                and the skilled professionals who provide them.
+                We bring service discovery and booking together
+                in one convenient platform.
+            </p>
+
+            <div class="story-highlights">
+                <div>
+                    <h4>Trusted Professionals</h4>
+                </div>
+
+                <div>
+                    <h4>Easy Booking</h4>
+                </div>
+
+                <div>
+                    <h4>Local Services</h4>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="story-image">
+            <img src="images/our-story.png" alt="Local service professionals">
+        </div>
+
+    </section>
+    <section class="mission-vision">
+        <div class="mission">
+            <h2>Our Mission</h2>
+            <p>
+                To make everyday services easier to discover and book
+                by connecting customers with skilled local professionals.
+            </p>
+        </div>
+        <div class="vision">
+            <h2>Our Vision</h2>
+            <p>
+                To build a convenient and trusted platform where
+                finding the right professional feels simple.
+            </p>
+        </div>
+
+    </section>
+      <footer class="footer">
+    <div class="footer-container">
+        <!-- Column 1: Brand Information -->
+        <div class="footer-column">
+            <h2>Servora</h2>
+            <p>Your everyday services, all in one place.</p>
+            <p>
+                Discover trusted local professionals and
+                book services with ease.
+            </p>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="home.html" target="_blank">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="catalogue.html">Service Catalogue</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 3: Popular Services -->
+        <div class="footer-column">
+            <h3>Popular Services</h3>
+            <ul>
+                <li><a href="#">Home Cleaning</a></li>
+                <li><a href="#">Plumbing</a></li>
+                <li><a href="#">Electrical</a></li>
+                <li><a href="#">Appliance Repair</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 4: Get Started -->
+        <div class="footer-column">
+            <h3>Get Started</h3>
+            <ul>
+                <li><a href="login.html">Customer Login</a></li>
+                <li><a href="customer-register.html">Register as Customer</a></li>
+                <li><a href="provider-register.html">Become a Provider</a></li>
+                <li><a href="contact.html">Contact Support</a></li>
+            </ul>
+        </div>
+    </div>
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+        <p>&copy; 2026 Servora. All rights reserved.</p>
+
+        <div class="footer-legal">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+        </div>
+    </div>
+
+  </footer>
+
+</div>
+
+</body>
+</html>
