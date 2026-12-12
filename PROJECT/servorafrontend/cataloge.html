@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+    <title>Catalogue</title>
+    <style>
+        * {
+          box-sizing: border-box;
+      }
+      html,body{
+        margin: 0%;
+        padding: 0%;
+        width: 100%;
+        min-height: 100%;
+
+      }
+      /* html {
+          scroll-behavior: smooth;
+      } */
+      .main{
+          width: 100%;
+          min-height: 100%;
+          /* background-color:rgb(19, 19, 18); */
+          display: flex;
+          flex-direction: column;
+      }
+      .temp{
+        height: 88px;
+        width: 100px;
+        /* background-color: aqua; */
+
+      }
+      nav{
+        height: 13%;
+        width: 100%;
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        align-items: center;
+        padding: 0 30px;
+        background-color: rgba(255, 255, 255, 0.85);
+        /* border-bottom: 1px solid #E8DED6; */
+        }
+      .logo{
+          height: 70%;
+      }
+      .logo img{
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+      }
+      
+      nav ul{
+        display: flex;
+        list-style: none;
+        align-items: center;
+        gap: 22px;
+        margin-left: auto;
+        margin-right: 0;
+        padding: 0;
+      }
+      nav li a{
+        text-decoration: none;
+        white-space: nowrap;
+        /* font-size: 16px; */
+        color: rgba(6, 1, 1, 0.629);
+      }
+      #nav-buttons {
+          display: flex;
+          gap: 12px;
+          margin-left: auto;
+          align-items: center;
+          color: aliceblue;
+        /* background-color: brown; */
+      }
+      #btn1{
+        background-color:rgb(138, 90, 74) ;
+        color: aliceblue;
+        /* border-radius: 5px; */
+      }
+      #btn2{
+        background-color:rgb(107, 45, 25) ;
+      }
+      .logo,#nav-buttons {
+          flex-shrink: 0;
+      }
+      .catalogue-intro{
+        padding: 30px;
+        margin-top: 20px;
+        color: #111110;
+
+      }
+      .catalogue-intro p{
+        font-size: large;
+        margin-top: 10px;
+      }
+      .search-box{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 25px;
+        gap: 10px;
+        /* background-color: aqua; */
+      }
+      .search-box input{
+        width: 400px;
+        height: 45px;
+        padding: 0 15px;
+        border: 1px solid rgb(201, 172, 172);
+        border-radius: 15px;
+        font-size: 15px;
+        outline: none;
+      
+      }
+      .search-box button{
+        height: 45px;
+        width: 50px;
+        border: none;
+        border-radius: 5px;
+        background-color: #5F1919;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+      }
+      .category-section{
+        /* margin-top: 100px; */
+        width: 100%;
+        min-height: 40%x;
+        
+        
+        /* background-color: #746969; */
+      }
+      .category-section h2,.category-section p{
+        text-align: center;
+        color: #5F1919;
+      }
+      .category-container{
+        width: 600px;
+        height: 600px;
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 10px;
+        /* background-color: #dcaeae; */
+        margin: 0 auto;
+      }
+      .category-card{
+        width: 200px;
+        height: 170px;
+        /* border: 1px solid rgb(201, 196, 196);
+        border-bottom: none;*/
+        border-radius: 20px; 
+        background-color: rgb(241, 246, 249);
+      }
+      .category-card h4{
+        text-align: center;
+
+      }
+      .category-card img{
+        width: 200px;
+        height: 140px;
+        object-fit: contain;
+        /* background-color: #595744; */
+      }
+   
+
+      .service-category {
+          margin: 45px 0 60px;
+          scroll-margin-top: 110px;
+      }
+
+      .category-heading {
+          margin-bottom: 25px;
+      }
+
+      .category-heading h2 {
+          color: #5F1919;
+          font-family: 'Poppins', sans-serif;
+          font-size: 27px;
+      }
+
+      .category-heading p {
+          color: #71645E;
+          font-family: 'Lato', sans-serif;
+      }
+
+      .service-list {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 16px;
+      }
+
+      .service-item {
+          background: #FFFFFF;
+          border: 1px solid #EEE5DF;
+          border-radius: 14px;
+          padding: 20px;
+          min-height: 175px;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          box-shadow: 0 3px 10px rgba(48, 43, 41, 0.04);
+          transition: 0.25s ease;
+      }
+
+      .service-item:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 8px 20px rgba(95, 25, 25, 0.10);
+          border-color: #B98235;
+      }
+
+      .service-item h3 {
+          font-family: 'Poppins', sans-serif;
+          font-size: 16px;
+          line-height: 1.4;
+          color: #302B29;
+          margin: 12px 0 5px;
+      }
+
+      .service-item p {
+          font-family: 'Lato', sans-serif;
+          font-size: 14px;
+          color: #71645E;
+          margin: 0;
+      }
+
+      .service-icon {
+          width: 50px;
+          height: 50px;
+          border-radius: 11px;
+          background-color: #F5E8E6;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #5F1919;
+          font-size: 23px;
+          margin-bottom: 15px;
+      }
+      .service-item a {
+          color: #8A572B;
+          text-decoration: none;
+          font-weight: 600;
+          font-size: 14px;
+          margin-top: auto;
+      }
+
+      .service-item a:hover {
+          color: #5F1919;
+      }
+
+      a{
+        text-decoration: none;
+        color: inherit;
+      }
+      .book-now-btn {
+        background-color: #5F1919;
+        color: #fff;
+        border: none;
+        padding: 13px 30px;
+        border-radius: 8px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    .book-now-btn:hover {
+        background-color: #B98235;
+        color: #fff;
+    }
+
+    .footer {
+        background-color: #d8b079;
+        padding: 50px 6% 20px;
+        color: #5F1919;
+    }
+
+    .footer-content {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 35px;
+    }
+
+    .footer-brand {
+        max-width: 250px;
+    }
+
+    .footer-brand h2 {
+        font-family: 'Poppins', sans-serif;
+        margin-bottom: 15px;
+    }
+
+    .footer-brand p {
+        color: #49302A;
+        line-height: 1.7;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .footer-column h3 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 17px;
+        margin-bottom: 18px;
+    }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            text-decoration: none;
+            color: #49302A;
+            font-family: 'Lato', sans-serif;
+            transition: 0.2s ease;
+        }
+
+        .footer-column a:hover {
+            color: #FFFFFF;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 18px;
+        }
+
+        .social-links a {
+            font-size: 21px;
+            color: #5F1919;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(95, 25, 25, 0.3);
+            text-align: center;
+            margin-top: 35px;
+            padding-top: 18px;
+            color: #49302A;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+<body>
+<div class="main">
+  <nav>
+    <div class="logo">
+      <img src="images/25d96dc9-1528-4b2d-9876-c70868ffaf55.png" alt="">
+     </div>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="cataloge.html">Services</a></li>
+      <li><a href="aboutus.html">About us</a></li>
+      <li><a href="contactus.html">Contact</a></li>
+    </ul>
+    <div id="nav-buttons">
+      <button id="btn1" class="btn md:me-2" type="button">Login</button>
+      <button id = "btn2" class="btn-solid " type="button">Sign Up</button>
+    </div>
+
+  </nav>
+  <div class="temp"></div>
+  <section class="catalogue-intro">
+    <!-- <h2>EXplore our Services</h2> -->
+    <div class="search-box">
+        <input type="text"
+               placeholder="What service are you looking for?">
+        <button type="button">
+            <i class="bi bi-search"></i>
+        </button>
+    </div>
+  </section>
+  <section class="category-section">
+    <h2>Browse by Category</h2>
+    <p>Explore services based on what you need.</p>
+
+    <div class="category-container">
+
+        <a href="#home-cleaning" class="category-card">
+            <img src="images/homecleaningcatalog.png" alt="">
+            <h4>Home Cleaning</h4>
+        </a>
+
+        <a href="#plumbing" class="category-card">
+            <img src="images/plumbing-cataloge.png" alt="">
+            <h4>Plumbing</h4>
+        </a>
+
+        <a href="#electrical" class="category-card">
+            <img src="images/electrical-cataloge.png" alt="">
+            <h4>Electrical</h4>
+        </a>
+
+        <a href="#appliance-repair" class="category-card">
+            <img src="images/ac2-cataloge.png" alt="">
+            <h4>Appliance Repair</h4>
+        </a>
+
+        <a href="#painting" class="category-card">
+            <img src="images/painting-cataloge.png" alt="">
+            <h4>Painting</h4>
+        </a>
+
+        <a href="#salon-beauty" class="category-card">
+            <img src="images/salon-cataloge.png" alt="">
+            <h4>Salon & Beauty</h4>
+        </a>
+
+        <a href="#gardening" class="category-card">
+            <img src="images/gardening-cataloge.png" alt="">
+            <h4>Gardening</h4>
+        </a>
+
+        <a href="#carpentry" class="category-card">
+            <img src="images/carpentry2-cataloge.png" alt="">
+            <h4>Carpentry</h4>
+        </a>
+
+    </div>
+ </section>
+  
+  <section class="service-category" id="home-cleaning">
+
+    <div class="category-heading">
+        <h2>Home Cleaning</h2>
+        <p>Professional cleaning services for a fresh and comfortable home.</p>
+    </div>
+
+    <div class="service-list">
+
+        <article class="service-item">
+            <div class="service-icon">
+                <i class="bi bi-bucket"></i>
+            </div>
+            <h3>Bathroom Deep Cleaning</h3>
+            <p>Deep cleaning for bathroom tiles, fittings and surfaces.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon">
+                <i class="bi bi-house"></i>
+            </div>
+            <h3>Full Home Deep Cleaning</h3>
+            <p>Complete cleaning for your entire home.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon">
+                <i class="bi bi-cup-hot"></i>
+            </div>
+            <h3>Kitchen Deep Cleaning</h3>
+            <p>Remove grease and clean kitchen surfaces.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon">
+                <i class="bi bi-house-heart"></i>
+            </div>
+            <h3>Sofa Cleaning</h3>
+            <p>Refresh upholstery and remove dirt.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon">
+                <i class="bi bi-layers"></i>
+            </div>
+            <h3>Carpet Cleaning</h3>
+            <p>Remove dust and stains from carpets.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon">
+                <i class="bi bi-truck"></i>
+            </div>
+            <h3>Move-in / Move-out Cleaning</h3>
+            <p>Prepare your home for a fresh start.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+    </div>
+  </section>
+
+<section class="service-category" id="plumbing">
+
+    <div class="category-heading">
+        <h2>Plumbing</h2>
+        <p>Reliable plumbing solutions for your everyday needs.</p>
+    </div>
+
+    <div class="service-list">
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-tools"></i></div>
+            <h3>Tap & Faucet Repair</h3>
+            <p>Fix leaking taps and faulty faucets.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-droplet"></i></div>
+            <h3>Pipe Leakage Repair</h3>
+            <p>Repair leaking pipes and prevent water damage.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-water"></i></div>
+            <h3>Drain Cleaning</h3>
+            <p>Clear blocked drains and improve water flow.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-wrench-adjustable"></i></div>
+            <h3>Toilet Repair</h3>
+            <p>Fix common toilet leaks and flushing issues.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-house-gear"></i></div>
+            <h3>Bathroom Fittings Installation</h3>
+            <p>Install taps, showers and bathroom fittings.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-moisture"></i></div>
+            <h3>Water Tank Cleaning</h3>
+            <p>Clean water storage tanks and remove accumulated dirt.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+    </div>
+  </section>
+
+<section class="service-category" id="electrical">
+
+    <div class="category-heading">
+        <h2>Electrical</h2>
+        <p>Electrical installation and repair services for your home.</p>
+    </div>
+
+    <div class="service-list">
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-fan"></i></div>
+            <h3>Fan Installation</h3>
+            <p>Install ceiling fans and ensure proper connections.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-lightbulb"></i></div>
+            <h3>Light Installation</h3>
+            <p>Install indoor lights, LED lights and fixtures.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-plug"></i></div>
+            <h3>Switch & Socket Repair</h3>
+            <p>Repair faulty switches and electrical sockets.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-lightning"></i></div>
+            <h3>Wiring Repair</h3>
+            <p>Identify and repair damaged electrical wiring.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-shield-check"></i></div>
+            <h3>MCB Repair & Replacement</h3>
+            <p>Resolve MCB issues and replace faulty breakers.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-bell"></i></div>
+            <h3>Doorbell Installation</h3>
+            <p>Install and replace wired or wireless doorbells.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+    </div>
+  </section>
+
+  
+<section class="service-category" id="appliance-repair">
+
+    <div class="category-heading">
+        <h2>Appliance Repair</h2>
+        <p>Professional repair and maintenance for household appliances.</p>
+    </div>
+
+    <div class="service-list">
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-snow"></i></div>
+            <h3>AC Servicing</h3>
+            <p>Clean and maintain your air conditioner for better performance.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-water"></i></div>
+            <h3>Washing Machine Repair</h3>
+            <p>Fix washing machine drainage, spinning and operating issues.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-box"></i></div>
+            <h3>Refrigerator Repair</h3>
+            <p>Resolve cooling problems and refrigerator faults.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-microwave"></i></div>
+            <h3>Microwave Repair</h3>
+            <p>Diagnose heating and electrical issues in microwaves.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-droplet-half"></i></div>
+            <h3>RO Water Purifier Service</h3>
+            <p>Maintain filters and troubleshoot purifier issues.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-thermometer-half"></i></div>
+            <h3>Geyser Repair</h3>
+            <p>Fix heating problems and geyser malfunctions.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+    </div>
+  </section>
+
+<section class="service-category" id="painting">
+
+    <div class="category-heading">
+        <h2>Painting</h2>
+        <p>Give your spaces a fresh look with professional painting services.</p>
+    </div>
+
+    <div class="service-list">
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-paint-bucket"></i></div>
+            <h3>Full Home Painting</h3>
+            <p>Refresh your home with complete painting services.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-brush"></i></div>
+            <h3>Interior Wall Painting</h3>
+            <p>Give your interior walls a fresh new finish.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-house"></i></div>
+            <h3>Exterior Painting</h3>
+            <p>Protect and improve the appearance of exterior walls.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-door-open"></i></div>
+            <h3>Door & Window Painting</h3>
+            <p>Repaint doors and window frames with care.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-palette"></i></div>
+            <h3>Wall Texture Painting</h3>
+            <p>Add decorative textures and finishes to your walls.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-brush-fill"></i></div>
+            <h3>Wall Touch-up & Repainting</h3>
+            <p>Cover minor marks and refresh faded wall paint.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+    </div>
+  </section>
+
+<section class="service-category" id="salon-beauty">
+
+    <div class="category-heading">
+        <h2>Salon & Beauty</h2>
+        <p>Personal grooming and beauty services at your convenience.</p>
+    </div>
+
+    <div class="service-list">
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-scissors"></i></div>
+            <h3>Women's Salon at Home</h3>
+            <p>Enjoy salon and grooming services at home.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-person"></i></div>
+            <h3>Men's Haircut</h3>
+            <p>Professional haircuts and grooming services.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-stars"></i></div>
+            <h3>Facial</h3>
+            <p>Facial treatments for your skincare routine.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-droplet"></i></div>
+            <h3>Waxing</h3>
+            <p>Personal grooming and hair removal services.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-hand-index-thumb"></i></div>
+            <h3>Manicure & Pedicure</h3>
+            <p>Nail care and grooming for hands and feet.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-person-bounding-box"></i></div>
+            <h3>Hair Styling</h3>
+            <p>Professional hairstyling for different occasions.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+    </div>
+  </section>
+
+<section class="service-category" id="gardening">
+
+    <div class="category-heading">
+        <h2>Gardening</h2>
+        <p>Keep your plants and outdoor spaces healthy and beautiful.</p>
+    </div>
+
+    <div class="service-list">
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-flower1"></i></div>
+            <h3>Garden Maintenance</h3>
+            <p>Regular care and maintenance for your garden.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-flower2"></i></div>
+            <h3>Plant Repotting</h3>
+            <p>Transfer plants into suitable pots and fresh soil.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-tree"></i></div>
+            <h3>Lawn Mowing</h3>
+            <p>Trim grass and maintain a neat lawn.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-droplet"></i></div>
+            <h3>Plant Care</h3>
+            <p>Help with watering, pruning and plant maintenance.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-bucket"></i></div>
+            <h3>Garden Cleaning</h3>
+            <p>Remove dry leaves, weeds and garden waste.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-flower3"></i></div>
+            <h3>Plant Installation</h3>
+            <p>Arrange and plant greenery in your outdoor spaces.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+    </div>
+  </section>
+
+<section class="service-category" id="carpentry">
+
+    <div class="category-heading">
+        <h2>Carpentry</h2>
+        <p>Furniture repair, installation and woodworking services.</p>
+    </div>
+
+    <div class="service-list">
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-tools"></i></div>
+            <h3>Furniture Repair</h3>
+            <p>Repair damaged furniture and restore its usability.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-door-closed"></i></div>
+            <h3>Door Repair</h3>
+            <p>Fix damaged doors, hinges and alignment issues.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-box-seam"></i></div>
+            <h3>Furniture Assembly</h3>
+            <p>Assemble beds, tables, chairs and other furniture.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-grid"></i></div>
+            <h3>Shelf Installation</h3>
+            <p>Install wall shelves and storage units securely.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-box"></i></div>
+            <h3>Drawer Repair</h3>
+            <p>Fix stuck drawers, damaged runners and handles.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="service-item">
+            <div class="service-icon"><i class="bi bi-key"></i></div>
+            <h3>Lock & Handle Installation</h3>
+            <p>Install or replace door locks and handles.</p>
+            <a href="#">Explore service <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+    </div>
+  </section>
+  <button class="book-now-btn">Book Now</button>
+
+<footer class="footer">
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <h2>SERVORA</h2>
+            <p>Your trusted platform for finding
+               reliable local services. Making
+               everyday tasks easier.</p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="#">Terms & Conditions</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>For Customers</h3>
+            <ul>
+                <li><a href="catalogue.html">Browse Services</a></li>
+                <li><a href="catalogue.html">Popular Categories</a></li>
+                <li><a href="catalogue.html">Services Near You</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>For Professionals</h3>
+            <ul>
+                <li><a href="#">Register as a Professional</a></li>
+                <li><a href="#">Login</a></li>
+            </ul>
+
+            <h3>Connect With Us</h3>
+            <div class="social-links">
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-linkedin"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Servora. All rights reserved.</p>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
