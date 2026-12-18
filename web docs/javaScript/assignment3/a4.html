@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ass3.4</title>
+</head>
+<body>
+    <p>
+            
+        4.Digit Gap Analyzer
+        <br>
+        A system analyzes the gap between consecutive digits.
+
+        Write a program to:
+        <br>
+        Traverse digits from left to right
+        Find the absolute difference between current digit and next digit
+        Display each difference
+        Count how many differences are greater than 2
+        Find the maximum difference
+        If all differences ≤ 2 → print Smooth Number
+        Else → print Irregular Pattern
+        <br>
+        Input:
+        86421
+        <br>
+        Output:
+        Differences: 2 2 2 1
+        <br>
+        Count (>2) = 0
+        <br>
+        Max Difference = 2
+        <br>
+        Smooth Number
+        <br>
+        
+    </p>
+    <script>
+        let num = prompt("enter the digits pair :")
+        let differences = "";
+        let max_diff = 0 ;
+
+        let smooth = true;
+        let count = 0;
+
+        for(let i =1; i<num.length; i++){
+            diff = Number(Math.abs(num[i-1]-num[i]))
+
+            differences+=diff;
+            if(diff > 2){
+                count+=1
+                smooth = false
+            }
+            if(diff>max_diff){
+                max_diff = diff
+            }
+
+        }
+        console.log(`Differences: ${differences}`)
+        console.log(`Count (>2) = ${count}`)
+        console.log(`Max Difference = ${max_diff}`)
+
+        if (smooth) {
+            console.log("Smooth Number");
+        } else {
+            console.log("Not Smooth Number");
+        }
+
+    </script>
+</body>
+</html>

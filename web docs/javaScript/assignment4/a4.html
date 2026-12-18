@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ass - 4.4</title>
+</head>
+<body>
+    <p>
+                
+        4.
+        1. Digit Gap Consistency Checker
+
+        A number analysis system checks whether the gap between digits follows a consistent pattern.
+
+        Write a program to:
+
+        Find the absolute difference between first two digits
+        Compare this difference with all next adjacent digit differences
+        If any difference is not equal to the first difference, stop using break
+        Display:
+        - Initial gap
+        - Whether all gaps are same or not
+
+        Input:
+        8642
+
+        Output:
+        Initial Gap = 2
+        Consistent Pattern
+
+        Input:
+        97531
+
+        Output:
+        Initial Gap = 2
+        Consistent Pattern
+
+        Input:
+        5321
+
+        Output:
+        Initial Gap = 2
+        Pattern Break Detected
+
+    </p>
+    <script>
+        let num = prompt("Enter the number :")
+        let abs_diff = Math.abs(num[0]-num[1])
+        let isbroke = true
+        for(let i = 1; i<num.length; i++){
+            if((Math.abs(num[i]-num[i-1]))!= abs_diff){
+                isbroke = false
+                break
+            } 
+        }
+        if(isbroke){
+            console.log("Consistent Pattern")
+        }
+        else{
+            console.log("Pattern Break Detected")
+        }
+    </script>
+</body>
+</html>

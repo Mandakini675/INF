@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ass2.3</title>
+</head>
+<body>
+    <p>
+                
+        3. Find the First Non-Repeated Character
+
+        Railway Ticket Fraud Detection System
+
+        The railway department generates ticket reference IDs automatically.
+
+        Sometimes, due to technical issues, many characters get repeated inside the ticket ID.
+
+        The department wants a Python program that finds the first character that appears only once in the string.
+
+        Example 1
+
+        Input:
+        aabbccddefg
+        Output:
+
+        ```
+        e
+        ```
+    </p>
+    <script>
+        let s = prompt("Enter a string:");
+
+        for (let i = 0; i < s.length; i++) {
+            let count = 0;
+
+            for (let j = 0; j < s.length; j++) {
+                if (s[i] === s[j]) {
+                    count++;
+                }
+            }
+
+            if (count === 1) {
+                console.log(s[i]);
+                break;
+            }
+        }
+    </script>
+</body>
+</html>

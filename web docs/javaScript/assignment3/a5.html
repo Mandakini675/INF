@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ass 3.5</title>
+</head>
+<body>
+    <p>
+                
+        5.
+        Tech Number Checker
+
+        A number is called a Tech Number if:
+        <br>
+        It has even number of digits
+        Split it into two equal halves
+        Add both halves
+        Square the sum
+        If result equals original number → Tech Number
+        <br>
+        Write a program to:
+        <br>
+        Count digits
+        If digits are even, split the number <br>
+        Find sum of both halves<br>
+        Square the sum<br>
+        Display intermediate values <br>
+        Check and print result <br>
+
+        Input:
+        2025
+        <br>
+        Output:
+        First Half = 20<br>
+        Second Half = 25<br>
+        Sum = 45<br>
+        Square = 2025<br>
+        Tech Number<br>
+    </p>
+    <script>
+        let num = prompt("enter the number :")
+        let first_half = ""
+        let second_half = ""
+        half = num.length/2
+        for(let i = 0; i<half;i++){
+            first_half+=num[i]
+
+            second_half+=num[half+i]
+
+        }
+        let sum_of_twohalves = Number(first_half)+Number(second_half)
+        let Square = sum_of_twohalves * sum_of_twohalves
+
+        console.log(`First Half = ${first_half}`)
+        console.log(`Second Half = ${second_half}`)
+        console.log(`Sum = ${sum_of_twohalves}`)
+        console.log(`Square = ${Square}`)
+      
+        if (num == Square){
+            console.log("Tech number")
+        }else{
+            console.log(" not a Tech number")
+        
+        }
+    </script>
+</body>
+</html>

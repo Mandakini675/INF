@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ass -4.2</title>
+</head>
+<body>
+    <p>
+                
+        2.
+        Digit Order Break Analyzer
+
+        A number validation system checks whether digits of an ID follow a strict increasing pattern. The moment the pattern breaks, the system stops further checking.
+
+        Write a program to:
+
+        Traverse the digits from left to right
+        Check whether each digit is greater than the previous digit
+        If the pattern breaks at any point, stop checking further using break
+        Display the position where the order breaks (1-based index)
+        If no break occurs, print Strictly Increasing Number
+
+        Use loops and break wherever required.
+
+        Input:
+        12357
+
+        Output:
+        Strictly Increasing Number
+
+        Input:
+        12342
+
+        Output:
+        Break at position = 4
+        Not Increasing Number
+
+
+    </p>
+    <script>
+        let num = prompt("Enter the number :")
+        let isincreasing = true
+        
+        for(let i = 1; i<num.length; i++){
+            if (num[i]>num[i-1]){
+                continue
+            }else{
+                console.log(`Break at position = ${i}`)
+                isincreasing = false
+                break
+            }
+        }
+        if(isincreasing){
+            console.log("Increasing Number")
+        }
+        else{
+             console.log("Not Increasing Number")
+        }
+    </script>
+</body>
+</html>

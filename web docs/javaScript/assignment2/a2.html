@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ass2.2</title>
+</head>
+<body>
+    <p>
+        2. Reverse Sentence + Reverse Each Word
+        Secret Military Communication Decoder
+        A defense organization stores highly confidential messages in encrypted form.
+        To decode the message:
+        1. Reverse the entire sentence.
+        2. Reverse every individual word.
+        3. Store the final result back into the original string variable.
+        You must use the split() method.
+        Input:
+        ```
+        Python is powerful
+        ```
+        Output:
+        ```
+        lufrewop si nohtyP
+    </p>
+    <script>
+        let s = prompt("Enter a string:");
+        console.log(s.split(""))
+        console.log(s.split("").reverse().join(""));
+    </script>
+</body>
+</html>

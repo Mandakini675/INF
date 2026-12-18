@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ass-4.5</title>
+</head>
+<body>
+    <p>
+                
+        5. Digit Alternating Sum System
+
+        A coding system calculates alternating sum of digits (add, subtract, add...).
+
+        Write a program to:
+
+        Traverse digits from left to right
+        Add first digit, subtract second, add third, and so on
+        Display final alternating sum
+        If result is positive → print Positive Pattern
+        Else → print Negative Pattern
+
+        Input:
+        1234
+
+        Output:
+        Result = -2
+        Negative Pattern
+
+        Input:
+        8642
+
+        Output:
+        Result = 8
+        Positive Pattern
+    </p>
+    <script>
+        let num = prompt("enter the number :")
+        let sum = 0 
+
+        for(let i = 0; i<num.length; i++){
+            let digit = Number(num[i]);
+
+            if(i%2!=0){
+                sum-=digit
+            }else{
+                sum+=digit
+            }
+        }
+        console.log("Result = ",sum)
+        if(sum>=0){
+
+            console.log("Positive pattern")
+        }else{
+            console.log("Negative pattern")
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>q-as2.1</title>
+</head>
+<body>
+    <p>
+        1. Remove All Special Characters from a String
+
+        Online Banking Customer Data Cleaning System
+
+        A private bank has launched a new online account opening portal. While entering customer details, many users accidentally type unnecessary symbols, emojis, hashtags, dollar signs, and special characters in their names and addresses.
+
+        Before storing the data into the database, the bank wants a Python program that removes all unwanted special characters and keeps only:
+
+        * Alphabets
+        * Numbers
+        * Spaces
+
+        The cleaned value should be stored back into the original string variable.
+
+        Input:
+
+        Deepika@@ Padukone!! 123
+        Output:
+        Deepika Padukone 123
+        Input:
+        Ajay###Singh$$$
+        Output:
+        AjaySingh
+
+    </p>
+    <script>
+        s = prompt("enter the string to check :");
+        let news ="";
+        for(let i=0;i<s.length;i++){
+            if (
+                (s[i]>="A" && s[i]<='Z')||
+                (s[i]>="a" && s[i]<='z')||
+                (s[i]>="0" && s[i]<='9')||
+                s[i]===' ')
+            {
+                news+=s[i]
+
+                }
+        }
+        console.log(news)
+    </script>
+</body>
+</html>

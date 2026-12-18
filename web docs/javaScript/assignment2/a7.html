@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ass2.7</title>
+</head>
+<body>
+    <p>
+                
+        7. Remove Duplicate Words from a String
+        Voice Assistant Noise Correction System
+        A voice assistant records spoken commands from users.
+        Due to microphone disturbance and network lag, some words are repeated multiple times.
+        The company wants a Python program that removes duplicate words while maintaining the original order.
+        ``
+        hello hello how are are you
+        ```
+        Output:
+        ```
+        hello how are you
+        ```
+    </p>
+    <script>
+        let s = prompt("Enter a string:");
+        let words = s.split(" ") ;
+        let uniq =[];
+        for(let i = 0 ; i < words.length ; i++){
+            if (uniq.includes(words[i])){
+                continue;
+            }uniq.push(words[i]);
+        }
+        console.log(uniq.join(" "));
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ass2.6</title>
+</head>
+<body>
+    
+    <p>
+                
+        6. Find Occurrence of a Word in a String
+        Product Review Analysis System
+        An e-commerce company wants to analyze customer reviews.
+        The company wants a Python program to count how many times a particular word appears in a review.
+        Input Sentence:
+        ```
+        iphone is good and iphone battery is strong
+        ```
+        Word:
+        ```
+        iphone
+        ```
+        Output:
+        ```
+        2
+        ---
+    </p>
+    <script>
+        let s = prompt("Enter a sentence:");
+        let word = prompt("Enter word to find:");
+
+        let words = s.split(" ");
+        let count = 0;
+
+        for (let i = 0; i < words.length; i++) {
+            if (words[i] === word) {
+                count++;
+            }
+        }
+        console.log(count);
+// another shortcut as split do parts from where or what the word we had passed
+        let s1 = "Java is easy. Java is popular. I like Java.";
+        let word1 = "Java";
+
+        let count1 = s1.split(word1).length - 1;
+
+        // console.log(count1);
+    </script>
+</body>
+</html>

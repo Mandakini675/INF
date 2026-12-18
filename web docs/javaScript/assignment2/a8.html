@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ass2.8</title>
+</head>
+<body>
+    <p>
+                
+        8.
+        Find the Second Highest Repeating Character in a String
+        Social Media Trend Analysis System
+        A social media company analyzes hashtags and user comments to identify trending character patterns.
+        The analytics team wants a Python program to find the character with the second highest frequency in a given string.
+        This helps detect secondary trending patterns in user activity.
+
+        Input:
+        aaabbbbccddeee
+        Output:
+
+        e
+        Explanation:
+        b occurs 4 times → highest
+        e occurs 3 times → second highest
+        Condition:
+        Program should work for both uppercase and lowercase letters.
+        Spaces should be ignored.
+        If no second highest frequency exists, print:
+        Second highest repeating character not found
+    </p>
+    <script>
+        let s = prompt("enter the string :")
+        let highest = ""
+        let highest_count = 0
+        let secondhigh = ""
+        let secondhigh_count =0
+
+        let uniq = []
+
+        for(let i = 0; i< s.length; i++){
+
+            
+            if(!uniq.includes(s[i])){
+                uniq.push(s[i]);
+                let count = 0;
+
+                for(let j = 0; j<s.length; j++){
+                    if(s[i]==s[j]){
+                        count++;
+                    }
+                }
+                if(count>highest_count){
+                    secondhigh = highest
+                    secondhigh_count = highest_count
+
+                    highest = s[i];
+                    highest_count = count;
+                    
+                    
+                }
+                else if(count>secondhigh_count && count < highest_count){
+                    secondhigh = s[i];
+                    secondhigh_count = count;
+
+                }
+                    
+            }
+            
+        }
+        console.log(`${highest} occurs ${highest_count} times`)
+        console.log(`${secondhigh} occurs ${secondhigh_count } times`)
+    </script>
+</body>
+</html>

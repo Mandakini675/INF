@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ass3.2</title>
+</head>
+<body>
+    <p>
+                
+        2. Digit Sum Mirror Checker
+        <br>
+        A validation system checks symmetry in digit sums.
+<br>
+        Write a program to:
+
+        Split number into two halves
+        Find sum of first half digits
+        Find sum of second half digits
+        Display both sums
+        If both sums are equal → print Balanced Number
+        Else → print Unbalanced Number
+<br>
+        Input:
+        123321
+<br>
+        Output:
+        First Half Sum = 6
+        Second Half Sum = 6
+        Balanced Number
+    </p>
+
+    <script>
+        let num = prompt("enter the number :")
+        let first_half_sum = 0
+        let second_half_sum = 0
+        half = num.length/2
+        for(let i = 0; i<half;i++){
+            first_half_sum+=Number(num[i])
+
+            second_half_sum += Number(num[half+i])
+        }
+        console.log(`First Half Sum = ${first_half_sum}`)
+        console.log(`second Half Sum = ${second_half_sum}`)
+
+        if(first_half_sum == second_half_sum){
+            console.log("Balanced Number")
+        }
+        else{
+            console.log("unbalanced Number")
+        }
+
+    </script>
+</body>
+</html>
