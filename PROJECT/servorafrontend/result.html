@@ -1,100 +1,89 @@
-
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SERVORA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+      * {
+          box-sizing: border-box;
+      }
+      html,body{
+        margin: 0%;
+        padding: 0%;
+        width: 100%;
+        min-height: 100%;
+      }
+      .main{
+          width: 100%;
+          min-height: 100%;
+          /* background-color:rgb(19, 19, 18); */
+          display: flex;
+          flex-direction: column;
+      }
+      .temp{
+        height: 88px;
+        width: 100px;
+        /* background-color: aqua; */
 
-    <title>Servora - Service Results</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-    <style>
-
-        * {
-            box-sizing: border-box;
+      }
+      nav{
+        height: 13%;
+        width: 100%;
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        align-items: center;
+        padding: 0 30px;
+        background-color: rgba(255, 255, 255, 0.85);
         }
-
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            min-height: 100%;
-        }
-
-        body {
-            background-color: #FBF7F2;
-        }
-
-        .main {
-            width: 100%;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-
-        /* ================= NAVBAR ================= */
-
-        nav {
-            height: 85px;
-            width: 100%;
-            display: flex;
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: 1000;
-            align-items: center;
-            padding: 0 30px;
-            background-color: rgba(255, 255, 255, 0.95);
-            border-bottom: 1px solid #E8DED6;
-        }
-
-        .logo {
-            width: 160px;
-            height: 65px;
-            flex-shrink: 0;
-        }
-
-        .logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            align-items: center;
-            gap: 22px;
-            margin: 0 0 0 auto;
-            padding: 0;
-        }
-
-        nav li a {
-            text-decoration: none;
-            white-space: nowrap;
-            color: rgba(6, 1, 1, 0.629);
-        }
-
-        #nav-buttons {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-            margin-left: 20px;
-            flex-shrink: 0;
-        }
-
-        #btn1 {
-            background-color: rgb(138, 90, 74);
-            color: white;
-        }
-
-        #btn2 {
-            background-color: rgb(107, 45, 25);
-            color: white;
-        }
+      .logo{
+          height: 70%;
+          flex-shrink: 0;
+      }
+      .logo img{
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+      }
+      
+      nav ul{
+        display: flex;
+        list-style: none;
+        align-items: center;
+        gap: 22px;
+        margin: 0 0 0 auto;
+        padding: 0;
+      }
+      nav li a{
+        text-decoration: none;
+        white-space: nowrap;
+        /* font-size: 16px; */
+        color: rgba(6, 1, 1, 0.629);
+      }
+      #nav-buttons {
+          display: flex;
+          gap: 12px;
+          /* margin-left: auto; */
+          align-items: center;
+          color: aliceblue;
+        /* background-color: brown; */
+        margin-left: 20px;
+      }
+      #btn1{
+        background-color:rgb(138, 90, 74) ;
+        color: aliceblue;
+      }
+      #btn2{
+        background-color:rgb(107, 45, 25) ;
+      }
+      .logo,#nav-buttons {
+          flex-shrink: 0;
+      }
 
         .temp {
             height: 85px;
@@ -632,28 +621,23 @@
 
     <!-- NAVBAR -->
     <nav>
-
         <div class="logo">
-            <img src="images/25d96dc9-1528-4b2d-9876-c70868ffaf55.png" alt="Servora Logo">
+            <img src="images/25d96dc9-1528-4b2d-9876-c70868ffaf55.png" alt="">
         </div>
-
-        <ul>
+          <ul>
             <li><a href="home.html">Home</a></li>
             <li><a href="cataloge.html">Services</a></li>
+        <!-- <li><a href="">How it works</a></li> -->
             <li><a href="aboutus.html">About us</a></li>
             <li><a href="contactus.html">Contact</a></li>
-        </ul>
-
+          </ul>
         <div id="nav-buttons">
-            <button id="btn1" type="button">Login</button>
-            <button id="btn2" type="button">Sign Up</button>
+            <button id="btn1" class="btn md:me-2" type="button">Login</button>
+            <button id = "btn2" class="btn-solid " type="button">Sign Up</button>
         </div>
 
-    </nav>
-
-    <div class="temp"></div>
-
-
+  </nav>
+  <div class="temp"></div>
     <!-- MAIN PAGE -->
     <main class="results-page">
 
@@ -844,9 +828,9 @@
 
                         </div>
 
-                        <button class="view-profile-btn" type="button">
+                        <a href="ac_proffesional.html"><button class="view-profile-btn" type="button">
                             View Profile
-                        </button>
+                        </button></a>
 
                     </article>
 
@@ -892,15 +876,15 @@
 
                         </div>
 
-                        <button class="view-profile-btn" type="button">
+                        <a href="ac_proffesional.html"><button class="view-profile-btn" type="button">
                             View Profile
-                        </button>
+                        </button></a>
 
                     </article>
 
 
                 </div>
-                <!-- END PROVIDER LIST -->
+                
                 <div class="pagination">
                     <button class="page-btn" disabled>
                         <i class="bi bi-chevron-left"></i>
@@ -916,11 +900,10 @@
                 </div>
 
             </div>
-            <!-- END PROVIDER RESULTS -->
-
+           
 
         </section>
-        <!-- END RESULTS CONTENT -->
+        
 
 
     </main>

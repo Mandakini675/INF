@@ -1,0 +1,732 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SERVORA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+      * {
+          box-sizing: border-box;
+      }
+      html,body{
+        margin: 0%;
+        padding: 0%;
+        width: 100%;
+        min-height: 100%;
+      }
+      .main{
+          width: 100%;
+          min-height: 100%;
+          /* background-color:rgb(19, 19, 18); */
+          display: flex;
+          flex-direction: column;
+      }
+      .temp{
+        height: 88px;
+        width: 100px;
+        /* background-color: aqua; */
+
+      }
+      nav{
+        height: 13%;
+        width: 100%;
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        align-items: center;
+        padding: 0 30px;
+        background-color: rgba(255, 255, 255, 0.85);
+        }
+      .logo{
+          height: 70%;
+          flex-shrink: 0;
+      }
+      .logo img{
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+      }
+      
+      nav ul{
+        display: flex;
+        list-style: none;
+        align-items: center;
+        gap: 22px;
+        margin: 0 0 0 auto;
+        padding: 0;
+      }
+      nav li a{
+        text-decoration: none;
+        white-space: nowrap;
+        /* font-size: 16px; */
+        color: rgba(6, 1, 1, 0.629);
+      }
+      #nav-buttons {
+          display: flex;
+          gap: 12px;
+          /* margin-left: auto; */
+          align-items: center;
+          color: aliceblue;
+        /* background-color: brown; */
+        margin-left: 20px;
+      }
+      #btn1{
+        background-color:rgb(138, 90, 74) ;
+        color: aliceblue;
+      }
+      #btn2{
+        background-color:rgb(107, 45, 25) ;
+      }
+      .logo,#nav-buttons {
+          flex-shrink: 0;
+      }
+      .main-service{
+        height: 300px;
+        width: 100%;
+        /* background-color: rgb(243, 237, 205); */
+        display: flex;
+        border-radius: 10px;
+
+      }
+      .main-ser-img img{
+        /* padding: 10px; */
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        flex-shrink: 0;
+        /* border-radius: 10px; */
+      }
+      .main-ser-details{
+        padding-top: 20px;
+        width: 50%;
+        color: rgb(111, 23, 23);
+        padding-left: 20px;
+        border-radius: 12px;
+        border: 1px solid #eee2d8;
+      
+      }
+      .details i{
+        color:rgb(167, 157, 105);
+      }
+      .details{
+        display: flex;
+        gap: 10px;
+        margin: 20px 20px 20px 0;
+      }
+      #verify{
+        height: 35px;
+        width: 200px;
+        border-radius: 10px;
+        background-color: rgb(244, 210, 17);
+        padding-top: 8px;
+      }
+      .about-provider {
+          margin-top: 20px;
+          background-color: #fff;
+          padding: 25px;
+          border-radius: 12px;
+          margin-bottom: 25px;
+          border: 1px solid #eee2d8;
+      }
+
+      .about-provider h2 {
+          font-family: 'Poppins', sans-serif;
+          font-size: 22px;
+          font-weight: 600;
+          color: #5F1919;
+          margin-bottom: 18px;
+      }
+
+      .provider-details {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+      }
+
+      .provider-details li {
+          display: flex;
+          align-items: flex-start;
+          gap: 12px;
+          margin-bottom: 14px;
+          font-family: 'Lato', sans-serif;
+          font-size: 15px;
+          color: #302B29;
+      }
+
+      .provider-details li i {
+          color: #B98235;
+          font-size: 18px;
+      }
+
+      .provider-details li:last-child {
+          margin-bottom: 0;
+      }
+      .services-offered{
+        padding: 30px;
+        background-color: #fff;
+        border-radius: 12px;
+        margin-bottom: 25px;
+
+      }
+      .services-offered h2{
+       
+        font-family: 'Poppins', sans-serif;
+        margin-bottom: 20px;
+      }
+      .services-container {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 20px;
+        width: 100%;
+    }
+
+      .service-card {
+          flex: 0 0 calc(25% - 15px);
+          min-width: 200px;
+          border: 1px solid #eee2d8;
+          border-radius: 12px;
+          overflow: hidden;
+      }
+      .service-image {
+          width: 200px;
+          height: 160px;
+          overflow: hidden;
+          background-color: #5F1919;
+      }
+      .service-image img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+      }
+
+      .service-card h3 {
+          font-family: 'Poppins', sans-serif;
+          font-size: 16px;
+          margin: 15px 12px 5px;
+          color: #302b28;
+      }
+
+      .service-card p {
+          margin: 0 12px;
+          color: #6a2a14;
+          font-weight: 600;
+      }
+
+      .work-gallery {
+          padding: 30px;
+          background-color: white;
+          border: 1px solid #eee2d8;
+          border-radius: 12px;
+          margin-bottom: 25px;
+      }
+
+      .work-gallery h2 {
+          color: #5F1919;
+          font-family: 'Poppins', sans-serif;
+          margin-bottom: 25px;
+      }
+
+      .gallery-container {
+          display: flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 20px;
+      }
+
+      .gallery-card {
+          flex: 1 1 280px;
+          height: 220px;
+          overflow: hidden;
+          border-radius: 12px;
+      }
+
+      .gallery-card img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+      }
+      .customer-reviews {
+          padding: 30px;
+          background-color: white;
+          border: 1px solid #eee2d8;
+          border-radius: 12px;
+          margin-bottom: 25px;
+      }
+
+      .reviews-heading h2 {
+          color: #5F1919;
+          font-family: 'Poppins', sans-serif;
+          margin-bottom: 5px;
+      }
+
+      .reviews-heading p {
+          color: #8A5A4A;
+          margin-bottom: 25px;
+      }
+
+      .reviews-container {
+          display: flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 20px;
+      }
+
+      .review-card {
+          flex: 1 1 250px;
+          padding: 20px;
+          background-color: #FBF7F2;
+          border: 1px solid #eee2d8;
+          border-radius: 12px;
+      }
+
+      .review-top {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 10px;
+      }
+
+      .review-top h3 {
+          font-size: 16px;
+          color: #302B29;
+          font-family: 'Poppins', sans-serif;
+          margin: 0;
+      }
+
+      .review-top span {
+          color: #B98235;
+          white-space: nowrap;
+      }
+
+      .review-date {
+          font-size: 13px;
+          color: #8A5A4A;
+          margin: 10px 0;
+      }
+
+      .review-text {
+          font-size: 14px;
+          color: #302B29;
+          line-height: 1.6;
+          margin: 0;
+      }
+      .provider-highlights {
+          display: flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+          justify-content: center;
+          align-items: center;
+          gap: 18px;
+          margin: 30px 0;
+      }
+
+      .highlight-card {
+          flex: 0 1 190px;
+          padding: 20px 15px;
+          background-color: #5F1919;
+          border: 1px solid #B98235;
+          border-radius: 12px;
+          text-align: center;
+          color: white;
+          box-shadow: 0 5px 14px rgba(0, 0, 0, 0.15);
+          transition: transform 0.3s ease;
+      }
+
+      .highlight-card:hover {
+          transform: translateY(-5px);
+      }
+
+      .highlight-card i {
+          font-size: 25px;
+          color: #E5B95C;
+      }
+
+      .highlight-card h3 {
+          margin: 10px 0 4px;
+          color: white;
+          font-family: 'Poppins', sans-serif;
+          font-size: 20px;
+          font-weight: 700;
+      }
+
+      .highlight-card p {
+          color: #F5E8E6;
+          font-size: 13px;
+          margin: 0;
+      }
+      .servora-footer {
+          background-color: #351010;
+          color: #FBF7F2;
+          padding: 45px 35px 15px;
+          margin-top: 30px;
+      }
+
+      .footer-container {
+          display: flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          gap: 30px;
+          padding-bottom: 35px;
+      }
+
+      .footer-brand {
+          flex: 1 1 230px;
+          max-width: 300px;
+      }
+
+      .footer-brand h2 {
+          color: #E5B95C;
+          font-family: 'Poppins', sans-serif;
+          font-size: 27px;
+          margin-bottom: 15px;
+      }
+
+      .footer-brand p {
+          color: #E8D8D2;
+          font-size: 14px;
+          line-height: 1.7;
+      }
+
+      .footer-links,
+      .footer-contact {
+          flex: 1 1 160px;
+      }
+
+      .footer-links h3,
+      .footer-contact h3 {
+          color: #E5B95C;
+          font-family: 'Poppins', sans-serif;
+          font-size: 17px;
+          margin-bottom: 18px;
+      }
+
+      .footer-links a {
+          display: block;
+          color: #FBF7F2;
+          text-decoration: none;
+          font-size: 14px;
+          margin-bottom: 12px;
+      }
+
+      .footer-links a:hover,
+      .social-links a:hover {
+          color: #E5B95C;
+      }
+
+      .footer-contact p {
+          color: #E8D8D2;
+          font-size: 14px;
+          margin-bottom: 14px;
+      }
+
+      .footer-contact i {
+          color: #E5B95C;
+          margin-right: 8px;
+      }
+
+      .social-links {
+          display: flex;
+          gap: 15px;
+          margin-top: 20px;
+      }
+
+      .social-links a {
+          color: #E5B95C;
+          font-size: 20px;
+      }
+
+      .footer-bottom {
+          border-top: 1px solid rgba(255, 255, 255, 0.2);
+          padding-top: 18px;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          gap: 10px;
+      }
+
+      .footer-bottom p {
+          color: #D5C2BC;
+          font-size: 12px;
+          margin: 0;
+      }
+    </style>
+  
+  <!-- ... -->
+</head>
+<body>
+ 
+<div class="main">
+  <nav>
+    <div class="logo">
+      <img src="images/25d96dc9-1528-4b2d-9876-c70868ffaf55.png" alt="">
+     </div>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="cataloge.html">Services</a></li>
+      <!-- <li><a href="">How it works</a></li> -->
+      <li><a href="aboutus.html">About us</a></li>
+      <li><a href="contactus.html">Contact</a></li>
+    </ul>
+    <div id="nav-buttons">
+      <button id="btn1" class="btn md:me-2" type="button">Login</button>
+      <button id = "btn2" class="btn-solid " type="button">Sign Up</button>
+    </div>
+
+  </nav>
+  <div class="temp"></div>
+  <!--main-section- containing image and details -->
+  <div class="main-service">
+    <div class="main-ser-img">
+        <img src="images/ac3.avif" alt="">
+    </div>
+    <div class="main-ser-details">
+        <h2>CoolCare AC Services</h2>
+        <div class="details" id="verify">
+            <i class="bi bi-patch-check"></i>
+            <h5>Verified Professional</h5>
+        </div>
+        <div class="details">
+            <h5>⭐ 4.8(25 reviews)</h5>
+        </div>
+        <div class="details">
+            <i class="bi bi-geo-alt-fill"></i>
+            <h5>Indore, Madhya Pradesh</h5>
+        </div>
+        <div class="details">
+            <i class="bi bi-briefcase-fill"></i>
+            <h5>6 years of experience</h5>
+        </div>
+    </div>
+  </div>
+  
+  <!-- About -Provider -->
+<section class="about-provider">
+
+    <h2>About the Provider</h2>
+
+    <ul class="provider-details">
+        <li>
+            <i class="bi bi-briefcase-fill"></i>
+            <span><strong>Experience:</strong> 6+ years in AC servicing and repairs.</span>
+        </li>
+        <li>
+            <i class="bi bi-tools"></i>
+            <span><strong>Specialization:</strong> AC servicing, installation, repair and gas refilling.</span>
+        </li>
+        <li>
+            <i class="bi bi-house-gear"></i>
+            <span><strong>Expertise:</strong> Residential and commercial AC solutions.</span>
+        </li>
+        <li>
+            <i class="bi bi-shield-check"></i>
+            <span><strong>Service Quality:</strong> Trained technicians and quality workmanship.</span>
+        </li>
+        <li>
+            <i class="bi bi-emoji-smile"></i>
+            <span><strong>Customer Focus:</strong> Timely service and customer satisfaction.</span>
+        </li>
+    </ul>
+
+  </section>
+  <section class="services-offered">
+      <h2>Services Offered</h2>
+      <div class="services-container">
+          <div class="service-card">
+              <div class="service-image">
+                <img src="images/ac-general.jpg" alt="">
+              </div>
+              <h3>AC General Servicing</h3>
+              <p>Starting from ₹499</p>
+          </div>
+          <div class="service-card">
+              <div class="service-image">
+                <img src="images/ac-repair.jpg" alt="AC Repair">
+              </div>
+              <h3>AC Repair</h3>
+              <p>Starting from ₹399</p>
+          </div>
+          <div class="service-card">
+             <div class="service-image">
+                <img src="images/ac-installation.jpg" alt="AC Installation">
+            </div>
+            <h3>AC Installation</h3>
+            <p>Starting from ₹999</p>
+          </div>
+          <div class="service-card">
+            <div class="service-card">
+            <div class="service-image">
+                <img src="images/gas-refilling.jpg" alt="AC Gas Refilling">
+            </div>
+            <h3>AC Gas Refilling</h3>
+            <p>Starting from ₹1,499</p>
+        </div>
+          </div>
+      </div>
+      
+  </section>
+  <!--the real work pictures -->
+  <section class="work-gallery">
+
+    <h2>Our Recent Work</h2>
+
+    <div class="gallery-container">
+
+        <div class="gallery-card">
+            <img src="images/YOUR-IMAGE-1.jpg" alt="AC servicing">
+        </div>
+
+        <div class="gallery-card">
+            <img src="images/YOUR-IMAGE-2.jpg" alt="AC maintenance">
+        </div>
+
+        <div class="gallery-card">
+            <img src="images/YOUR-IMAGE-3.jpg" alt="AC repair">
+        </div>
+
+        <div class="gallery-card">
+            <img src="images/YOUR-IMAGE-4.jpg" alt="AC installation">
+        </div>
+
+        <div class="gallery-card">
+            <img src="images/YOUR-IMAGE-5.jpg" alt="AC inspection">
+        </div>
+
+        <div class="gallery-card">
+            <img src="images/YOUR-IMAGE-6.jpg" alt="AC cleaning">
+        </div>
+
+    </div>
+</section>
+<section class="customer-reviews">
+
+    <div class="reviews-heading">
+        <h2>Customer Reviews</h2>
+        <p>What customers say about this provider</p>
+    </div>
+
+    <div class="reviews-container">
+
+        <div class="review-card">
+            <div class="review-top">
+                <h3>Priya Sharma</h3>
+                <span>★★★★★</span>
+            </div>
+            <p class="review-date">12 December 2026</p>
+            <p class="review-text">
+                Excellent AC servicing. The technician was professional,
+                punctual and explained everything clearly.
+            </p>
+        </div>
+
+        <div class="review-card">
+            <div class="review-top">
+                <h3>Rahul Verma</h3>
+                <span>★★★★★</span>
+            </div>
+            <p class="review-date">8 December 2026</p>
+            <p class="review-text">
+                Quick response and good service. My AC is working perfectly
+                after the repair.
+            </p>
+        </div>
+
+        <div class="review-card">
+            <div class="review-top">
+                <h3>Neha Patel</h3>
+                <span>★★★★☆</span>
+            </div>
+            <p class="review-date">2 December 2026</p>
+            <p class="review-text">
+                Good installation experience. The work was neat and completed
+                on time.
+            </p>
+        </div>
+        
+
+    </div>
+
+</section>
+<section class="provider-highlights">
+
+    <div class="highlight-card">
+        <i class="bi bi-briefcase-fill"></i>
+        <h3>6+ Years</h3>
+        <p>Industry Experience</p>
+    </div>
+
+    <div class="highlight-card">
+        <i class="bi bi-patch-check-fill"></i>
+        <h3>Verified</h3>
+        <p>Professional Provider</p>
+    </div>
+
+    <div class="highlight-card">
+        <i class="bi bi-star-fill"></i>
+        <h3>4.8/5</h3>
+        <p>Customer Rating</p>
+    </div>
+
+</section>
+<footer class="servora-footer">
+
+    <div class="footer-container">
+
+        <!-- brand -->
+        <div class="footer-brand">
+            <h2>Servora</h2>
+            <p>
+                Your trusted platform for finding reliable
+                professionals and booking everyday services.
+            </p>
+
+            <div class="social-links">
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-linkedin"></i></a>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="home.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="contactus.html">Contact Us</a>
+        </div>
+
+        <!-- For Customers -->
+        <div class="footer-links">
+            <h3>For Customers</h3>
+            <a href="#">Browse Services</a>
+            <a href="#">My Bookings</a>
+            <a href="#">My Account</a>
+            <a href="#">Help & Support</a>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-contact">
+            <h3>Contact Us</h3>
+
+            <p><i class="bi bi-geo-alt-fill"></i> Indore, Madhya Pradesh</p>
+            <p><i class="bi bi-envelope-fill"></i> support@servora.com</p>
+            <p><i class="bi bi-telephone-fill"></i> +91 XXXXX XXXXX</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Servora. All rights reserved.</p>
+        <p>Made with care for better service experiences.</p>
+    </div>
+
+</footer>
+</div>
+</body>
+</html>
